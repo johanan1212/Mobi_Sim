@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Corrective Maintenance</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Add Font Awesome or other icon library if desired -->
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> -->
+</head>
+<body>
+    <div class="app-header">
+        <h1>Corrective Maintenance</h1>
+        <button class="sync-button" onclick="syncData()" title="Sync">🔄</button> <!-- Placeholder for sync icon -->
+    </div>
+
+    <!-- Tab Banner -->
+    <div class="tab-banner">
+        <div class="tab" onclick="openMainTab(event, 'crew')">CREW MANAGEMENT</div>
+        <div class="tab active" onclick="openMainTab(event, 'work')">WORK ORDERS</div>
+        <div class="tab" onclick="openMainTab(event, 'notifications')">NOTIFICATIONS</div>
+        <div class="tab" onclick="openMainTab(event, 'locations')">LOCATIONS</div>
+    </div>
+
+    <!-- Crew Management Content -->
+    <div id="crew" class="main-tab-content">
+         <div class="container">
+             <div class="left-panel" style="width: 100%; border-right: none;"> <!-- Crew uses full width -->
+                <div class="panel-header">
+                    <span><span id="crew-total">0</span> Total</span>
+                    <div class="search-bar" style="margin-left: 0;"> <!-- Search bar takes full width -->
+                        <input type="text" id="crew-search-text" placeholder="Enter search text">
+                        <i class="icon-search" onclick="searchCrew()">🔍</i>
+                    </div>
+                </div>
+                <div class="crew-list-container">
+                    <ul id="crew-list">
+                        <!-- Crew items populated by JS -->
+                    </ul>
+                </div>
+             </div>
+         </div>
+    </div>
+
+   <!-- Work Orders Content -->
+   <div id="work" class="main-tab-content active">
+        <div class="container"> <!-- Main WO Left/Right Panel Container -->
+            <div class="left-panel"> <!-- WO List Panel -->
+                <div class="panel-header">
+                    <span><span id="workorders-total">0</span> Total</span>
+                    <div class="panel-actions">
+                         <button class="btn-add-wo">ADD W/O</button>
+                        <i class="icon-sort" title="Sort">⇅</i>
+                        <i class="icon-filter" title="Filter">▼</i>
+                        <i class="icon-search" title="Search">🔍</i>
+                    </div>
+                </div>
+                <ul id="workorders-list">
+                    <!-- Work Order items populated by JS -->
+                </ul>
+            </div><!-- End Left Panel -->
+
+            <div id="work-orders-right-panel" class="right-panel"> <!-- WO Right Panel -->
+                <div id="work-order-main-content"> <!-- Wrapper for sub-tabs and content -->
+                    <div class="right-panel-header"> <!-- WO Header -->
+                        <span id="workorder-detail-header">Work Order -</span>
+                        <div class="header-actions">
+                            <i id="wo-attachment-icon" class="icon-clip" title="Attachment Added">📎</i>
+                            <button class="btn-edit-small">EDIT</button>
+                            <button class="btn-action-small">ACTION</button>
+                        </div>
+                    </div>
+                    <div class="sub-tab-bar"> <!-- WO Sub Tabs -->
+                        <div class="tab active" onclick="openSubTab(event, 'work-detail', 'work-order-main-content')">DETAILS</div>
+                        <div class="tab" onclick="openSubTab(event, 'work-address', 'work-order-main-content')">ADDRESS</div>
+                        <div class="tab" onclick="openSubTab(event, 'work-notes', 'work-order-main-content')">NOTES</div>
+                        <div class="tab" onclick="openSubTab(event, 'work-operations', 'work-order-main-content')">OPERATIONS</div>
+                        <div class="tab" onclick="openSubTab(event, 'work-components', 'work-order-main-content')">COMPONENTS</div>
+                        <div class="tab" onclick="openSubTab(event, 'work-attachments', 'work-order-main-content')">ATTACHMENTS</div>
+                        <div class="tab" onclick="openSubTab(event, 'work-location-tab', 'work-order-main-content')">LOCATION</div>
+                    </div>
+
+                    <!-- WO Sub-Tab Content Areas -->
+                    <div id="work-detail" class="sub-tab-content active">
+                        <div class="details-content-area"> <!-- Contains padding -->
+                            <h3>Work Order Details</h3>
+                            <div class="notification-details"> <!-- Grid -->
+                                <label>Description:</label> <div id="wo-desc"></div>
+                                <label>Priority:</label> <div id="wo-priority"></div>
+                                <label>Planning Plant:</label> <div id="wo-plan-plant"></div>
+                                <label>Activity Type:</label> <div id="wo-activity-type"></div>
+                                <label>Work Center:</label> <div id="wo-work-center"></div>
+                                <label>Equipment:</label> <div id="wo-equipment"></div>
+                                <label>Type:</label> <div id="wo-type"></div>
+                                <label>Planner Group:</label> <div id="wo-planner-group"></div>
+                                <label>FuncLoc:</label> <div id="wo-funcloc"></div>
+                                <label>Start Date:</label> <div id="wo-start-date"></div>
+                                <label>Finish Date:</label> <div id="wo-finish-date"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="work-address" class="sub-tab-content">
+                         <div class="details-content-area"> <!-- Contains padding -->
+                            <h3>Address Details</h3>
+                            <div class="notification-details"> <!-- Grid -->
+                                <label>House No</label> <div id="wo-addr-house"></div>
+                                <label>Street</label> <div id="wo-addr-street"></div>
+                                <label>City</label> <div id="wo-addr-city"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="work-notes" class="sub-tab-content">
+                         <div class="details-content-area"> <!-- Contains padding -->
+                            <h3>Notes</h3>
+                            <div id="wo-notes-content" style="white-space: pre-wrap;">
+                                <!-- Notes content will be loaded here -->
+                                <p>Placeholder notes text...</p>
+                            </div>
+                         </div>
+                    </div>
+
+                    <!-- Operations Sub-Tab Content -->
+                    <div id="work-operations" class="sub-tab-content">
+                        <!-- The details-content-area for Ops needs no padding -->
+                        <div class="details-content-area" style="padding: 0; overflow: hidden;">
+                            <!-- NESTED Operations Layout goes INSIDE here -->
+                            <div class="container"> <!-- Nested container -->
+                                <div id="operations-left-panel"> <!-- Ops List Panel -->
+                                    <div class="panel-header">
+                                        <span><span id="operations-total">0</span> Total</span>
+                                        <div class="panel-actions">
+                                            <button>ADD</button>
+                                        </div>
+                                    </div>
+                                    <ul id="operations-list">
+                                        <!-- Operation items populated by JS -->
+                                    </ul>
+                                </div><!-- End Ops Left Panel -->
+
+                                <div id="operations-right-panel"> <!-- Ops Detail Panel -->
+                                    <div class="panel-header"> <!-- Ops Detail Header -->
+                                        <span id="operation-detail-header">Operation - </span>
+                                        <div class="header-actions">
+                                            <button class="btn-edit-small">EDIT</button>
+                                            <button class="btn-action-small">ACTION</button>
+                                        </div>
+                                    </div>
+                                    <!-- Ops Detail Content uses its own padding wrapper -->
+                                    <div id="operation-details-content" class="details-content-area">
+                                        <div class="notification-details">
+                                            <label>Description:</label> <div id="op-desc"></div>
+                                            <label>Work Center Plant:</label> <div id="op-wc-plant"></div>
+                                            <label>Work Center:</label> <div id="op-work-center"></div>
+                                            <label>Sort Key:</label> <div id="op-sort-key"></div>
+                                            <label>Control Key:</label> <div id="op-control-key"></div>
+                                            <label>Duration Unit:</label> <div id="op-duration-unit"></div>
+                                            <label>Status:</label> <div id="op-status"></div>
+                                            <label>Equipment:</label> <div id="op-equipment"></div>
+                                            <label>FuncLoc:</label> <div id="op-funcloc"></div>
+                                            <label>Number of Capacities:</label> <div id="op-num-cap"></div>
+                                            <label>Notification:</label> <div id="op-notification"></div>
+                                            <label>Activity Type:</label> <div id="op-activity-type"></div>
+                                            <label>Planned Duration\Distance:</label> <div id="op-planned-dur"></div>
+                                        </div>
+                                         <div class="operation-notes-section">
+                                            <h4>Operation Notes <button>EDIT</button></h4>
+                                            <div id="op-notes-text" class="operation-notes-text"></div>
+                                        </div>
+                                    </div><!-- End Ops Detail Content -->
+                                    <div class="panel-footer"> <!-- Ops Detail Footer/Buttons -->
+                                        <button id="btn-op-start" onclick="startOperation()">START</button>
+                                        <button id="btn-op-pause" onclick="pauseOperation()">PAUSE</button>
+                                        <button id="btn-op-finish" onclick="finishOperation()">FINISH</button>
+                                    </div><!-- End Ops Detail Footer -->
+                                </div><!-- End Ops Right Panel -->
+                            </div><!-- End Nested Ops container -->
+                        </div><!-- End details-content-area for Ops -->
+                    </div><!-- End Operations Sub-Tab Content -->
+
+                    <div id="work-components" class="sub-tab-content">
+                         <div class="details-content-area"> <!-- Contains padding -->
+                             <h3>Components</h3>
+                             <p>0 Components</p> <!-- Placeholder -->
+                         </div>
+                    </div>
+                    <div id="work-attachments" class="sub-tab-content">
+                        <div class="details-content-area"> <!-- Contains padding -->
+                             <h3>Attachments</h3>
+                             <p>0 Total</p> <!-- Placeholder -->
+                        </div>
+                    </div>
+                     <div id="work-location-tab" class="sub-tab-content">
+                        <div class="details-content-area"> <!-- Contains padding -->
+                             <h3>Location</h3>
+                             <p>Map or location details would go here.</p> <!-- Placeholder -->
+                        </div>
+                     </div>
+
+                </div> <!-- End work-order-main-content -->
+
+                 <!-- Footer for overall WO Actions -->
+                 <div class="panel-footer" id="work-order-footer">
+                      <button id="btn-wo-start" disabled>START</button>
+                      <button id="btn-wo-pause" disabled>PAUSE</button>
+                      <button id="btn-wo-finish" disabled>FINISH</button>
+                  </div>
+
+            </div> <!-- End work-orders-right-panel -->
+        </div> <!-- End Main WO container -->
+    </div> <!-- End work main-tab-content -->
+
+     <!-- Notifications Content -->
+     <div id="notifications" class="main-tab-content">
+        <div class="container">
+            <div class="left-panel">
+                <div class="panel-header">
+                    <span><span id="notifications-total">0</span> Total</span>
+                    <div class="panel-actions">
+                        <i class="icon-sort" title="Sort">⇅</i>
+                        <i class="icon-filter" title="Filter">▼</i>
+                        <i class="icon-search" title="Search">🔍</i>
+                    </div>
+                </div>
+                <ul id="notifications-list"></ul>
+            </div>
+
+            <div id="notifications-right-panel" class="right-panel">
+                 <div id="notification-main-content"> <!-- Wrapper needed -->
+                    <div class="right-panel-header">
+                        <span id="notification-detail-header">Notification - NEW</span>
+                        <div class="header-actions">
+                            <button class="btn-edit-small">EDIT</button>
+                            <button class="btn-action-small">ACTION</button>
+                        </div>
+                    </div>
+                    <div class="sub-tab-bar">
+                        <div class="tab active" onclick="openSubTab(event, 'notif-detail', 'notification-main-content')">DETAIL</div>
+                        <div class="tab" onclick="openSubTab(event, 'notif-address', 'notification-main-content')">ADDRESS</div>
+                        <div class="tab" onclick="openSubTab(event, 'notif-notes', 'notification-main-content')">NOTES</div>
+                        <div class="tab" onclick="openSubTab(event, 'notif-items', 'notification-main-content')">ITEMS</div>
+                    </div>
+
+                    <div id="notif-detail" class="sub-tab-content active">
+                        <div class="details-content-area"> <!-- Use padding wrapper -->
+                            <h3>Notification Details</h3>
+                            <div class="notification-details">
+                                <label>Maint. Plant:</label> <div id="detail-maint-plant"></div>
+                                <label>FuncLoc:</label> <div id="detail-funcloc"></div>
+                                <label>Complaint Code:</label> <div id="detail-complaint-code"></div>
+                                <label>Equipment:</label> <div id="detail-equipment"></div>
+                                <label>Malfunction Start:</label> <div id="detail-malf-start"></div>
+                                <label>Malfunction End:</label> <div id="detail-malf-end"></div>
+                                <label>Required Start:</label> <div id="detail-req-start"></div>
+                                <label>Required End:</label> <div id="detail-req-end"></div>
+                                <label>Description:</label> <div id="detail-desc"></div>
+                                <label>Priority:</label> <div id="detail-priority"></div>
+                                <label>Type:</label> <div id="detail-type"></div>
+                                <label>Breakdown:</label> <div><input type="checkbox" checked disabled></div>
+                                <label>Work Center:</label> <div id="detail-work-center"></div>
+                                <label>Planner Group:</label> <div id="detail-planner-group"></div>
+                            </div>
+                            <div class="work-order-details-section">
+                                <h3>Work Order Details</h3>
+                                <div class="notification-details">
+                                    <label>Work Order:</label> <div id="detail-wo-order"></div>
+                                    <label>Status:</label> <div id="detail-wo-status"></div>
+                                    <label>Type:</label> <div id="detail-wo-type"></div>
+                                    <label>Priority:</label> <div id="detail-wo-priority-sub"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="notif-address" class="sub-tab-content">
+                        <div class="details-content-area">Content for Address tab</div>
+                    </div>
+                    <div id="notif-notes" class="sub-tab-content">
+                        <div class="details-content-area">Content for Notes tab</div>
+                    </div>
+                    <div id="notif-items" class="sub-tab-content">
+                        <div class="details-content-area">Content for Items tab</div>
+                    </div>
+
+                    <div class="panel-footer">
+                        <button id="btn-notification-start">START</button>
+                        <button id="btn-notification-finish" disabled>FINISH</button>
+                    </div>
+                </div><!-- end notification-main-content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Locations - Add Content here -->
+    <div id="locations" class="main-tab-content">
+        <div class="container" style="padding: 15px; background: white;">Content for Locations tab</div>
+    </div>
+
+    <!-- --- Modals --- -->
+    <!-- Confirmation Modal (Generic) -->
+     <div id="confirmation-modal" class="modal">
+        <div class="modal-content">
+             <div class="modal-header"><span id="modal-title" class="modal-title">Please Confirm</span><span class="modal-close" onclick="hideModal('confirmation-modal')">×</span></div>
+             <div class="modal-body">
+                <p id="modal-message"></p>
+                <p id="modal-question"></p>
+            </div>
+             <div class="modal-actions">
+                <button id="modal-btn-yes">Yes</button>
+                <button id="modal-btn-no" onclick="hideModal('confirmation-modal')">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Attachment Modal -->
+    <div id="upload-attachment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title">Upload Attachment</span>
+                <div>
+                    <button class="finish" id="upload-finish-button">FINISH</button>
+                    <button class="cancel" onclick="hideModal('upload-attachment-modal')">CANCEL</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="file-info">
+                    <label>File Name</label>
+                    <span id="attachment-filename">WO20140543OP0010T...</span>
+                </div>
+                 <div id="attachment-preview-area">
+                    <img id="attachment-preview-image" src="#" alt="Preview">
+                     <button class="camera-icon-button" id="attachment-camera-button">📷</button>
+                 </div>
+                 <div id="attachment-instructions">
+                    <p>Photo Requirements:</p>
+                     <ul>
+                         <li>If equipment was replaced take a photo of the name plate and serial number.</li>
+                         <li>Take a photo of the equipment from a distance.</li>
+                         <li>If equipment was repaired a photo of the repairs and changes.</li>
+                         <li>A photo of the equipment number or Functional location.</li>
+                         <li>(Up to 5 photos can be taken)</li>
+                     </ul>
+                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Select Image Source Modal -->
+    <div id="image-source-modal" class="modal">
+         <div class="modal-content">
+            <div class="modal-header"><span class="modal-title">Select Image Source</span> <span class="modal-close" onclick="hideModal('image-source-modal')">×</span></div>
+            <div class="modal-body">
+                <button id="choose-existing-photo">Choose Existing Photo</button>
+                <button id="take-photo">Take Photo</button>
+                <button onclick="hideModal('image-source-modal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera Modal (Simulation) -->
+     <div id="camera-modal" class="modal">
+         <div class="modal-content">
+             <div class="modal-header">
+                 <span class="modal-title">Take Picture</span>
+                 <button class="camera-cancel" onclick="hideModal('camera-modal');">❌</button>
+             </div>
+             <div class="modal-body">
+                <div id="camera-viewfinder">
+                    <img id="photo-preview" src="placeholder-switchgear.jpg" alt="Photo Preview"/> <!-- Add a placeholder image -->
+                    <span>Camera Simulation Area</span>
+                </div>
+                <div id="camera-controls">
+                    <button id="capture-button" title="Capture">⚪</button>
+                    <button id="accept-button" title="Accept">✔️</button>
+                    <button id="retake-button" title="Retake">🔄</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Another Photo Modal -->
+     <div id="add-photo-modal" class="modal">
+        <div class="modal-content">
+             <div class="modal-header"><span class="modal-title">Add Photo</span></div>
+             <div class="modal-body">
+                <p>Would you like to capture another Photo?</p>
+            </div>
+             <div class="modal-actions">
+                <button id="add-photo-yes">Yes</button>
+                <button id="add-photo-no">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vehicle Kilometer Confirmation -->
+    <div id="km-confirm-modal" class="modal">
+        <div class="modal-content">
+             <div class="modal-header">
+                <span class="modal-title">Vehicle Kilometer Confirmation</span>
+                 <div>
+                    <button class="finish" id="km-finish-button">FINISH</button>
+                    <button class="cancel" onclick="hideModal('km-confirm-modal')">CANCEL</button>
+                </div>
+             </div>
+             <div class="modal-body">
+                 <div class="form-grid">
+                     <label for="km-activity-type">Activity Type:</label>
+                     <input type="text" id="km-activity-type" value="60BHXM" readonly>
+
+                     <label for="km-unit">Unit:</label>
+                     <input type="text" id="km-unit" value="ZKM" readonly>
+
+                     <label for="km-work-order">Work Order:</label>
+                     <input type="text" id="km-work-order" readonly>
+
+                     <label for="km-operation">Operation:</label>
+                     <input type="text" id="km-operation" readonly>
+
+                     <label for="km-travelled">Kilometers Travelled:</label>
+                     <input type="number" id="km-travelled" value="0" inputmode="numeric"> <!-- Use number input -->
+                 </div>
+                  <p class="info-text">Add the return distance that was travelled.<br>For the sake of ease round it up to the nearest km.</p>
+                 <!-- Optional Simple Number Pad -->
+                 <div id="number-pad-container">
+                     <div id="number-pad">
+                         <button onclick="appendNumber('1')">1</button>
+                         <button onclick="appendNumber('2')">2</button>
+                         <button onclick="appendNumber('3')">3</button>
+                         <button onclick="appendNumber('4')">4</button>
+                         <button onclick="appendNumber('5')">5</button>
+                         <button onclick="appendNumber('6')">6</button>
+                         <button onclick="appendNumber('7')">7</button>
+                         <button onclick="appendNumber('8')">8</button>
+                         <button onclick="appendNumber('9')">9</button>
+                         <button class="numpad-delete" onclick="deleteNumber()">⌫</button>
+                         <button class="numpad-zero" onclick="appendNumber('0')">0</button>
+                         <button class="numpad-done" onclick="/* Optional: close numpad */">Done</button>
+                     </div>
+                 </div>
+             </div>
+        </div>
+    </div>
+
+
+    <script>
+        // --- Mock Data ---
+        let notificationsData = [
+             { id: '151137663', title: 'Depot training test SL', subTitle: 'M1', itemType: 'M1 - Malfunction rep', statusText: '3 - DIL - Do It Later', date: '23/04/2025 7:31 am', appStatus: 'NEW', maintPlant: 'West Public Lighting (Example)', funcLoc: 'EDMCE1 - Bloemhof (Example)', complaintCode: 'CMPL020 0100 (Example)', equipment: '(Example Equip)', malfStart: '23/04/2025 7:31 am', malfEnd: '', reqStart: '23/04/2025 7:31 am', reqEnd: '24/04/2025 7:31 am', woOrder: 'WO123', woStatus: 'Pending', woType: 'PM01', woPriority: 'High', description: 'Depot training test SL details', priorityVal: '2 - DIS', workCenterVal: 'EMCE1K02 Test', plannerGroupVal: 'E16 Test'},
+             { id: 'LOCAL_2', title: 'All streetlights out', subTitle: 'M1', itemType: 'M1 - Malfunction rep', statusText: '3 - DIL - Do It Later', date: '09/04/2025 2:43 pm', appStatus: 'NEW', maintPlant: 'West Public Lighting', funcLoc: 'Local 2 Area', complaintCode: 'SL-OUTAGE', equipment: 'Streetlight Pole 12', malfStart: '09/04/2025 2:43 pm', malfEnd: '', reqStart: '09/04/2025 2:43 pm', reqEnd: '10/04/2025 2:43 pm', woOrder: 'WO124', woStatus: 'Open', woType: 'CM02', woPriority: 'Medium', description: 'All streetlights out in specified area', priorityVal: '3 - DIL', workCenterVal: 'EMCE1K01', plannerGroupVal: 'E15'},
+             { id: '151108910', title: 'Replace Syation/T5A transformer', subTitle: 'MC', itemType: 'MC - Maintenance Call', statusText: 'STARTED', date: '10/11/2024 10:16 pm', appStatus: 'STARTED', maintPlant: '6000 - Electricity', funcLoc: 'Station/Nqabeni MV O/H Node 05 T5A TX', complaintCode: 'TRANS-FAIL', equipment: 'Transformer T5A', malfStart: '', malfEnd: '', reqStart: '10/11/2024 10:16 pm', reqEnd: '', woOrder: 'WO125', woStatus: 'In Progress', woType: 'PM03', woPriority: 'Critical', description: 'Replace faulty T5A transformer', priorityVal: '1 - URGENT', workCenterVal: 'HV CREW 1', plannerGroupVal: 'E20'}
+        ];
+        let selectedNotification = null;
+
+        let crewData = [
+            { name: 'Thembekile Booi', status: 'In' },
+            { name: 'Piet Prins', status: 'Out' },
+            { name: 'Kholekile Duze', status: 'Out' },
+            { name: 'Lungile Peter', status: 'Out' },
+            { name: 'Makwedinana Mveni', status: 'Out' },
+            { name: 'Niezaar Mentor', status: 'Out' },
+            { name: 'Nomthandazo Moyake', status: 'Out'},
+            { name: 'Cornel February', status: 'In' },
+             { name: 'Sarvan Naidoo', status: 'Out' },
+             { name: 'Shaik Mukuddem', status: 'Out' },
+             { name: 'Sandisiwe Buka', status: 'Out' },
+             { name: 'Ronald Frederick Mitchell', status: 'Out' },
+             { name: 'Richard Paulse', status: 'Out' },
+             { name: 'Ricardo Kleinbooi', status: 'Out' },
+             { name: 'Randall Peres', status: 'Out' },
+             { name: 'Phelo Ntso', status: 'Out' }
+        ];
+
+         let workOrdersData = [
+             {
+                 id: '20570383', title: 'Street Lights - All Lights Out', type: 'PM01', priority: 'DIS - Do It Soon', dueDate: '17/04/2025', status: 'Received', hasAttachment: false,
+                 details: { description: 'Street Lights - All Lights Out', priority: 'DIS - Do It Soon', planningPlant: '6000 - Electricity', activityType: '020 - Component Replac...', workCenter: 'EMCE1K02 - MV SKILLED 02 BLMHHF ELEC', equipment: '', type: 'PM01 - Corrective maintenance', plannerGroup: 'E16', funcLoc: 'EDMCE1 - Bloemhof', startDate: '16/04/2025', finishDate: '' },
+                 address: { house: '84', street: 'JESSICA ROAD', city: 'VALHALLA PARK' },
+                 notes: `Street Lights - All Lights Out \nCreated from Mobile for Operation Work Center EMCE1K02 ON 04/16/2025 10:00:00 \nMobile status set to RECEIVED by user ADMIN`,
+                 operations: [] // Add operations if needed for this WO
+             },
+             {
+                 id: '20570406', title: 'Street Lights - All Lights Out /M1', type: 'PM01', priority: 'DIS - Do It Soon', dueDate: '16/05/2025', status: 'Received', hasAttachment: false,
+                 details: { description: 'Street Lights - All Lights Out /M1', priority: 'DIS - Do It Soon', planningPlant: '6000 - Electricity', activityType: '020 - Component Replac...', workCenter: 'EMCE1K02 - MV SKILLED 02 BLMHHF ELEC', equipment: '', type: 'PM01 - Corrective maintenance', plannerGroup: 'E16', funcLoc: 'EDMCE1 - Bloemhof', startDate: '15/05/2025', finishDate: '' },
+                 address: { house: '84', street: 'JESSICA ROAD', city: 'VALHALLA PARK' },
+                 notes: `Street Lights - All Lights Out /M1 \nCreated from Mobile for Operation Work Center EMCE1K02 ON 04/23/2025 13:43:13 \nMobile status set to RECEIVED by user CFOURIE2 on 2025-04-23 13:43:17`,
+                 operations: [] // Add operations if needed for this WO
+             },
+             {
+                 id: '20140543', title: 'Minisub xyz damaged by vehicle', type: 'PM01', priority: '2-High', dueDate: '24/11/2016', status: 'Received', hasAttachment: false,
+                 details: { description: 'Minisub xyz damaged by vehicle', priority: '2-High', planningPlant: '6000 - Electricity', activityType: '010 - Replacement (of equipme...', workCenter: 'EMCE1S02 - MV INSPECTION PREV MAINT 02 BLMHHF ELEC', equipment: 'Specific Minisub ID', type: 'PM01 - Corrective maintenance', plannerGroup: 'E16', funcLoc: 'EDMCE101/M100 - Goedemoed/L/Ridge S1 MiniSu', startDate: '24/11/2016', finishDate: '' },
+                 address: { house: '', street: 'DAMAGED MINISUB STREET', city: 'GOODWOOD' },
+                 notes: `Minisub damaged note placeholder.`,
+                 operations: [
+                     { id: '0010', description: 'Minisub xyz damaged by vehicle edit', workCenter: 'EMCE1S02', startTime: '', finishTime: '', status: 'Received', // Initial state
+                       details: { description: 'Minisub xyz damaged by vehicle edit', workCenter: 'EMCE1S02 - MV INSPECTION PRE...', workCenterPlant: '6000', sortKey: '0010', controlKey: 'PM01 - Plant maintenance - internal', durationUnit: 'H', status: 'Received', equipment: '', funcLoc: '', numCap: 1, notification: '', activityType: '', plannedDur: '', notes: 'Minisub xyz damaged by vehicle edit\nCreated from Mobile by Booi, Thembekile ON 11/24/2016 09:22:17' } ,
+                       attachmentAdded: false, requiresKmConfirm: false
+                     },
+                     { id: '0020', description: 'Drive to site', workCenter: 'EMCE1S02', startTime: '', finishTime: '', status: 'Received', // Initial state
+                       details: { description: 'Drive to site', workCenter: 'EMCE1S02 - MV INSPECTION PRE...', workCenterPlant: '6000', sortKey: '0020', controlKey: 'ZPM2 - PM - Fleet/PRT (Costing/No Schedu', durationUnit: 'H', status: 'Received', equipment: '', funcLoc: 'EDMCE101/M100 - Goedemoed/L/Ridge S1 MiniSu', numCap: 1, notification: '', activityType: '60BHXM', plannedDur: '12', notes: 'Drive to site\nCreated from Mobile...' },
+                       kilometers: 0, attachmentAdded: false, requiresKmConfirm: true
+                     }
+                 ]
+             },
+             { id: '20140544', title: 'No power in area Minisub down', type: 'PM01', priority: '2-High', dueDate: '24/11/2016', status: 'Received', hasAttachment: false, details: {description: 'No power in area Minisub down Details'}, address: {}, operations: [], notes: 'Note for 20140544' },
+             { id: '5000120', title: 'Test PM01 step 8', type: 'PM01', priority: '2-High', dueDate: '17/11/2016', status: 'Received', hasAttachment: false, details: {description: 'Test PM01 step 8 Details'}, address: {}, operations: [], notes: 'Note for 5000120' },
+             { id: '5000141', title: 'Paint Mini C3 Test', type: 'PM01', priority: '3-Medium', dueDate: '24/11/2016', status: 'Received', hasAttachment: false, details: {description: 'Paint Mini C3 Test Details'}, address: {}, operations: [], notes: 'Note for 5000141' },
+         ];
+        let selectedWorkOrder = null;
+        let selectedOperation = null;
+
+        // --- Utility Functions ---
+        function showModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.style.display = 'block';
+        }
+        function hideModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.style.display = 'none';
+            if (modalId === 'camera-modal') resetCameraModal();
+            if (modalId === 'upload-attachment-modal') resetUploadModal();
+        }
+
+
+        // --- Tab Management ---
+        function openMainTab(evt, tabName) {
+             let i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("main-tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.querySelectorAll(".tab-banner .tab");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            const tabEl = document.getElementById(tabName);
+            if (tabEl) tabEl.classList.add("active");
+            evt.currentTarget.classList.add("active");
+
+            if (tabName === 'notifications') {
+                renderNotificationsList();
+                if (notificationsData.length > 0 && !selectedNotification) {
+                   selectNotification(notificationsData[0].id);
+                } else if (selectedNotification) {
+                    selectNotification(selectedNotification.id);
+                }
+            } else if (tabName === 'crew') {
+                renderCrewList();
+            } else if (tabName === 'work') {
+                 renderWorkOrdersList();
+                 if (workOrdersData.length > 0 && !selectedWorkOrder) {
+                    selectWorkOrder(workOrdersData[0].id);
+                 } else if (selectedWorkOrder) {
+                     selectWorkOrder(selectedWorkOrder.id);
+                 }
+                 // Activate DETAILS subtab by default when switching to WORK ORDERS
+                  const woMainContent = document.getElementById('work-order-main-content');
+                  const detailTabLink = woMainContent?.querySelector('.sub-tab-bar .tab[onclick*="work-detail"]');
+                  if(detailTabLink) {
+                     openSubTab({currentTarget: detailTabLink}, 'work-detail', 'work-order-main-content');
+                  }
+            }
+        }
+
+        function openSubTab(event, tabId, parentContainerId) {
+            const parentElement = document.getElementById(parentContainerId);
+            if (!parentElement) return;
+            let subTabContents = parentElement.querySelectorAll(':scope > .sub-tab-content');
+            subTabContents.forEach(content => content.classList.remove('active'));
+            let subTabs = parentElement.querySelectorAll(':scope > .sub-tab-bar .tab');
+            subTabs.forEach(tab => tab.classList.remove('active'));
+            const activeSubTabContent = parentElement.querySelector(':scope > #' + tabId);
+            if (activeSubTabContent) activeSubTabContent.classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // --- Notifications Logic ---
+        function renderNotificationsList() {
+             const listElement = document.getElementById('notifications-list');
+             const totalEl = document.getElementById('notifications-total');
+             if (!listElement || !totalEl) return;
+             listElement.innerHTML = '';
+             totalEl.textContent = notificationsData.length;
+             notificationsData.forEach(notif => { /* ... rendering code ... */
+                  const listItem = document.createElement('li');
+                  listItem.classList.add('notification-item');
+                  listItem.dataset.id = notif.id;
+                  listItem.onclick = () => selectNotification(notif.id);
+                  let iconClass = 'icon-play'; let iconContent = '▶';
+                  if (notif.appStatus === 'NOCO') { iconClass = 'icon-check'; iconContent = '✅';}
+                  else if (notif.appStatus === 'STARTED') { iconClass = 'icon-pause'; iconContent = '❚❚';}
+                  listItem.innerHTML = `
+                      <div class="item-icon"><i class="${iconClass}">${iconContent}</i></div>
+                      <div class="item-content">
+                          <div class="item-title">${notif.title}</div>
+                          <div class="item-info">
+                              <span>${notif.id}</span> ${notif.subTitle ? `| <span>${notif.subTitle}</span>` : ''}
+                          </div>
+                          <div class="item-status">${notif.statusText || notif.appStatus}</div>
+                          <div class="item-date">${notif.date}</div>
+                      </div>`;
+                  if (selectedNotification && selectedNotification.id === notif.id) {
+                      listItem.classList.add('selected');
+                  }
+                  listElement.appendChild(listItem);
+              });
+        }
+        function selectNotification(notificationId) {
+             selectedNotification = notificationsData.find(n => n.id === notificationId);
+             if (!selectedNotification) return;
+             const mainContent = document.getElementById('notification-main-content');
+             if(!mainContent) return;
+             mainContent.querySelector('#notification-detail-header').textContent = `Notification ${selectedNotification.id} - ${selectedNotification.appStatus}`;
+             const detailFields = { /* ... field mapping ... */
+                'detail-maint-plant': selectedNotification.maintPlant, 'detail-funcloc': selectedNotification.funcLoc, 'detail-complaint-code': selectedNotification.complaintCode,
+                'detail-equipment': selectedNotification.equipment, 'detail-malf-start': selectedNotification.malfStart, 'detail-malf-end': selectedNotification.malfEnd,
+                'detail-req-start': selectedNotification.reqStart, 'detail-req-end': selectedNotification.reqEnd, 'detail-desc': selectedNotification.description,
+                'detail-priority': selectedNotification.priorityVal, 'detail-type': selectedNotification.itemType, 'detail-work-center': selectedNotification.workCenterVal,
+                'detail-planner-group': selectedNotification.plannerGroupVal, 'detail-wo-order': selectedNotification.woOrder, 'detail-wo-status': selectedNotification.woStatus,
+                'detail-wo-type': selectedNotification.woType, 'detail-wo-priority-sub': selectedNotification.woPriority
+             };
+             for (const id in detailFields) { const el = mainContent.querySelector(`#${id}`); if (el) el.textContent = detailFields[id] || ''; }
+             const startBtn = mainContent.querySelector('#btn-notification-start');
+             const finishBtn = mainContent.querySelector('#btn-notification-finish');
+             if(startBtn && finishBtn) { startBtn.disabled = !(selectedNotification.appStatus === 'NEW'); finishBtn.disabled = !(selectedNotification.appStatus === 'STARTED'); }
+             renderNotificationsList();
+        }
+        // --- Notification Button Listeners ---
+         document.addEventListener('DOMContentLoaded', () => {
+             const notifPanel = document.getElementById('notification-main-content');
+             if (!notifPanel) return;
+             const btnNotifStart = notifPanel.querySelector('#btn-notification-start');
+             const btnNotifFinish = notifPanel.querySelector('#btn-notification-finish');
+             if(btnNotifStart) btnNotifStart.onclick = function() { /* ... start logic ... */
+                  if (selectedNotification && selectedNotification.appStatus === 'NEW') {
+                     selectedNotification.appStatus = 'STARTED'; selectedNotification.statusText = 'STARTED';
+                     selectNotification(selectedNotification.id);
+                 }
+             };
+             if(btnNotifFinish) btnNotifFinish.onclick = function() { /* ... finish logic ... */
+                  if (selectedNotification && selectedNotification.appStatus === 'STARTED') {
+                     showModal('confirmation-modal');
+                     document.getElementById('modal-title').textContent = "Please Confirm";
+                     document.getElementById('modal-question').textContent = "Complete this Notification?";
+                     document.getElementById('modal-btn-yes').onclick = function() {
+                         selectedNotification.appStatus = 'NOCO'; selectedNotification.statusText = 'COMPLETED';
+                         hideModal('confirmation-modal'); selectNotification(selectedNotification.id);
+                     };
+                     document.getElementById('modal-btn-no').onclick = function() { hideModal('confirmation-modal'); };
+                 }
+             };
+         });
+
+        // --- Crew Management Logic ---
+        function renderCrewList() { /* ... Keep existing ... */
+             const listElement = document.getElementById('crew-list');
+             const totalElement = document.getElementById('crew-total');
+              if (!listElement || !totalElement) return;
+             listElement.innerHTML = ''; totalElement.textContent = crewData.length;
+             crewData.sort((a, b) => { if (a.status === 'In' && b.status === 'Out') return -1; if (a.status === 'Out' && b.status === 'In') return 1; return a.name.localeCompare(b.name); });
+             crewData.forEach(crewMember => {
+                 const listItem = document.createElement('li'); listItem.classList.add('crew-item'); listItem.dataset.name = crewMember.name;
+                 listItem.innerHTML = `<span>${crewMember.name}</span> <span class="crew-status" data-status="${crewMember.status}">${crewMember.status}</span>`;
+                 listItem.querySelector('.crew-status').onclick = (e) => { e.stopPropagation(); toggleCrewStatus(crewMember.name); };
+                 listElement.appendChild(listItem);
+             });
+        }
+        function toggleCrewStatus(crewName) { /* ... Keep existing ... */
+             const crewMember = crewData.find(c => c.name === crewName);
+            if (crewMember) { crewMember.status = crewMember.status === 'In' ? 'Out' : 'In'; renderCrewList(); }
+        }
+        function searchCrew() { alert("Search not fully implemented.");}
+
+        // --- Sync Logic ---
+        function syncData() { /* ... Keep existing ... */
+            showModal('confirmation-modal');
+             document.getElementById('modal-title').textContent = "Sync";
+             document.getElementById('modal-question').textContent = "Sync data with server?";
+             document.getElementById('modal-btn-yes').onclick = function() { alert("Syncing data..."); console.log("Sync started"); hideModal('confirmation-modal'); }
+             document.getElementById('modal-btn-no').onclick = function() { hideModal('confirmation-modal'); };
+         }
+
+        // --- Work Order Logic ---
+        function renderWorkOrdersList() { /* ... Keep existing ... */
+            const listElement = document.getElementById('workorders-list');
+             const totalEl = document.getElementById('workorders-total');
+              if (!listElement || !totalEl) return;
+             listElement.innerHTML = ''; totalEl.textContent = workOrdersData.length;
+             workOrdersData.forEach(wo => { /* ... rendering code ... */
+                  const listItem = document.createElement('li'); listItem.classList.add('workorder-item'); listItem.dataset.id = wo.id; listItem.onclick = () => selectWorkOrder(wo.id);
+                  let iconClass = 'icon-wo-pending'; let iconContent = '...';
+                  if (wo.status === 'Completed') { iconClass = 'icon-wo-check'; iconContent = '✅'; }
+                  else if (wo.status === 'Received') { iconClass = 'icon-wo-received'; iconContent = '⬇️'; }
+                  else if (wo.status === 'Hold') { iconClass = 'icon-wo-hold'; iconContent = '❚❚'; }
+                  listItem.innerHTML = `
+                      <div class="item-icon"><i class="${iconClass}">${iconContent}</i></div>
+                      <div class="item-content">
+                          <div class="item-title">${wo.title}</div>
+                          <div class="item-info"><span>Order: ${wo.id}</span> | <span>Type: ${wo.type}</span></div>
+                          <div class="item-status"><span>Priority: ${wo.priority}</span></div>
+                          <div class="item-date">Due: ${wo.dueDate}</div>
+                      </div>`;
+                  if (selectedWorkOrder && selectedWorkOrder.id === wo.id) { listItem.classList.add('selected'); }
+                  listElement.appendChild(listItem);
+              });
+        }
+        function selectWorkOrder(workOrderId) { /* ... Keep existing ... */
+             selectedWorkOrder = workOrdersData.find(wo => wo.id === workOrderId);
+             if (!selectedWorkOrder) return;
+             const mainContent = document.getElementById('work-order-main-content');
+             if (!mainContent) return;
+             // Update Header
+             mainContent.querySelector('#workorder-detail-header').textContent = `Work Order ${selectedWorkOrder.id} - ${selectedWorkOrder.status}`;
+             const attachmentIcon = mainContent.querySelector('#wo-attachment-icon');
+             if(attachmentIcon) attachmentIcon.classList.toggle('visible', selectedWorkOrder.hasAttachment);
+             // Populate WO Details Tab
+             const details = selectedWorkOrder.details || {};
+             const woDetailFields = { /* ... field mapping ... */
+                 'wo-desc': details.description || selectedWorkOrder.title, 'wo-priority': details.priority || selectedWorkOrder.priority, 'wo-plan-plant': details.planningPlant, 'wo-activity-type': details.activityType,
+                 'wo-work-center': details.workCenter, 'wo-equipment': details.equipment, 'wo-type': details.type || selectedWorkOrder.type, 'wo-planner-group': details.plannerGroup, 'wo-funcloc': details.funcLoc,
+                 'wo-start-date': details.startDate, 'wo-finish-date': selectedWorkOrder.status === 'Completed' ? (details.finishDate || new Date().toLocaleDateString()) : ''
+             };
+             for (const id in woDetailFields) { const el = mainContent.querySelector(`#${id}`); if (el) el.textContent = woDetailFields[id] || ''; }
+             // Populate Address Tab
+             const address = selectedWorkOrder.address || {};
+             const addressFields = { 'wo-addr-house': address.house, 'wo-addr-street': address.street, 'wo-addr-city': address.city }
+             for (const id in addressFields) { const el = mainContent.querySelector(`#${id}`); if (el) el.textContent = addressFields[id] || ''; }
+             // Populate Notes Tab
+             const notesContent = mainContent.querySelector('#wo-notes-content');
+             if(notesContent) notesContent.textContent = selectedWorkOrder.notes || 'No notes available.';
+             // Render Operations List for this WO
+             renderOperationsList(selectedWorkOrder.id);
+             // Clear selected operation details
+             clearOperationDetails();
+             // Update WO list selection highlight
+             renderWorkOrdersList();
+             // Ensure the DETAILS subtab is active unless the user explicitly selected another
+             const activeSubTab = mainContent.querySelector('.sub-tab-content.active');
+             if (!activeSubTab || activeSubTab.id === 'work-operations') { // If no tab or ops tab was active, default to details
+                  const detailTabLink = mainContent.querySelector('.sub-tab-bar .tab[onclick*="work-detail"]');
+                  if (detailTabLink) { openSubTab({currentTarget: detailTabLink}, 'work-detail', 'work-order-main-content'); }
+             }
+        }
+
+        // --- Operation Logic ---
+        function renderOperationsList(workOrderId) { /* ... Keep existing ... */
+            const wo = workOrdersData.find(w => w.id === workOrderId);
+             const opsContainer = document.getElementById('work-operations');
+             if (!opsContainer) return;
+             const listElement = opsContainer.querySelector('#operations-list');
+             const totalElement = opsContainer.querySelector('#operations-total');
+              if (!listElement || !totalElement) return;
+             listElement.innerHTML = '';
+             if (!wo || !wo.operations || wo.operations.length === 0) {
+                 totalElement.textContent = 0; listElement.innerHTML = '<li>No operations found.</li>'; clearOperationDetails(); return;
+             }
+             totalElement.textContent = wo.operations.length;
+             wo.operations.forEach(op => { /* ... rendering code ... */
+                   const listItem = document.createElement('li'); listItem.classList.add('operation-item'); listItem.dataset.id = op.id; listItem.onclick = () => selectOperation(op.id);
+                   let iconClass = 'icon-op-pending'; let iconContent = '⬇️';
+                   switch(op.status) { case 'Started': iconClass = 'icon-op-play'; iconContent = '▶'; break; case 'Hold': iconClass = 'icon-op-pause'; iconContent = '❚❚'; break; case 'Completed': iconClass = 'icon-op-check'; iconContent = '✅'; break; }
+                   listItem.innerHTML = `
+                       <div class="item-icon"><i class="${iconClass}">${iconContent}</i></div>
+                       <div class="item-content">
+                           <div class="item-op-info-line"><span class="item-op-id">${op.id}</span> <span class="item-op-desc">${op.description}</span></div>
+                           <div class="item-op-wc">${op.workCenter}</div>
+                           <div class="item-op-time">Start: ${op.startTime || '-'} | Finish: ${op.finishTime || '-'}</div>
+                       </div>`;
+                   if (selectedOperation && selectedOperation.id === op.id) { listItem.classList.add('selected'); }
+                   listElement.appendChild(listItem);
+             });
+             // Select first operation if none are selected, or re-select current one
+              if (!selectedOperation && wo.operations.length > 0) { selectOperation(wo.operations[0].id); }
+              else if (selectedOperation) { selectOperation(selectedOperation.id); }
+              else { clearOperationDetails(); }
+         }
+        function selectOperation(operationId) { /* ... Keep existing ... */
+             if (!selectedWorkOrder || !selectedWorkOrder.operations) return;
+             selectedOperation = selectedWorkOrder.operations.find(op => op.id === operationId);
+             const opPanel = document.getElementById('operations-right-panel');
+             if(!opPanel || !selectedOperation) { clearOperationDetails(); return; };
+             // Populate Operation Details
+             const opDetails = selectedOperation.details || {};
+             const opDetailFields = { /* ... field mapping ... */
+                'op-desc': opDetails.description || selectedOperation.description, 'op-wc-plant': opDetails.workCenterPlant, 'op-work-center': opDetails.workCenter || selectedOperation.workCenter, 'op-sort-key': opDetails.sortKey, 'op-control-key': opDetails.controlKey,
+                'op-duration-unit': opDetails.durationUnit, 'op-status': selectedOperation.status, 'op-equipment': opDetails.equipment, 'op-funcloc': opDetails.funcLoc, 'op-num-cap': opDetails.numCap, 'op-notification': opDetails.notification,
+                'op-activity-type': opDetails.activityType, 'op-planned-dur': opDetails.plannedDur, 'op-notes-text': opDetails.notes
+             };
+             opPanel.querySelector('#operation-detail-header').textContent = `Operation - ${selectedOperation.id}`;
+             for (const id in opDetailFields) { const el = opPanel.querySelector(`#${id}`); if (el) el.textContent = opDetailFields[id] || ''; }
+             // Set Button States
+             const startBtn = opPanel.querySelector('#btn-op-start'); const pauseBtn = opPanel.querySelector('#btn-op-pause'); const finishBtn = opPanel.querySelector('#btn-op-finish');
+             startBtn.disabled = true; pauseBtn.disabled = true; finishBtn.disabled = true;
+             if (selectedWorkOrder.status !== 'Completed') {
+                 switch(selectedOperation.status) { case 'Received': startBtn.disabled = false; break; case 'Started': pauseBtn.disabled = false; finishBtn.disabled = false; break; case 'Hold': startBtn.disabled = false; break; }
+             }
+             renderOperationsList(selectedWorkOrder.id);
+         }
+        function clearOperationDetails() { /* ... Keep existing ... */
+             selectedOperation = null;
+             const opPanel = document.getElementById('operations-right-panel'); if(!opPanel) return;
+             opPanel.querySelector('#operation-detail-header').textContent = 'Operation -';
+             const fields = ['op-desc', 'op-wc-plant', 'op-work-center', 'op-sort-key', 'op-control-key', 'op-duration-unit', 'op-status', 'op-equipment', 'op-funcloc', 'op-num-cap', 'op-notification', 'op-activity-type', 'op-planned-dur', 'op-notes-text'];
+             fields.forEach(id => { const el = opPanel.querySelector('#'+id); if(el) el.textContent = ''; });
+             const startBtn = opPanel.querySelector('#btn-op-start'); const pauseBtn = opPanel.querySelector('#btn-op-pause'); const finishBtn = opPanel.querySelector('#btn-op-finish');
+              if(startBtn) startBtn.disabled = true; if(pauseBtn) pauseBtn.disabled = true; if(finishBtn) finishBtn.disabled = true;
+              const opList = document.getElementById('operations-list'); if(opList) { opList.querySelectorAll('li.selected').forEach(li => li.classList.remove('selected')); }
+        }
+        function startOperation() { /* ... Keep existing ... */
+              if (selectedOperation && (selectedOperation.status === 'Received' || selectedOperation.status === 'Hold') && selectedWorkOrder.status !== 'Completed') {
+                 selectedOperation.status = 'Started'; selectedOperation.startTime = new Date().toLocaleString();
+                 selectOperation(selectedOperation.id); renderOperationsList(selectedWorkOrder.id);
+             }
+        }
+        function pauseOperation() { /* ... Keep existing ... */
+             if (selectedOperation && selectedOperation.status === 'Started' && selectedWorkOrder.status !== 'Completed') {
+                 selectedOperation.status = 'Hold';
+                 selectOperation(selectedOperation.id); renderOperationsList(selectedWorkOrder.id);
+             }
+        }
+        function finishOperation() { /* ... Keep existing ... */
+              if (selectedOperation && selectedOperation.status === 'Started' && selectedWorkOrder.status !== 'Completed') {
+                 if (selectedOperation.requiresKmConfirm) { /* ... show KM modal ... */
+                    document.getElementById('km-work-order').value = selectedWorkOrder.id; document.getElementById('km-operation').value = selectedOperation.id;
+                    document.getElementById('km-travelled').value = selectedOperation.kilometers || 0; showModal('km-confirm-modal');
+                 } else { /* ... show Attachment modal ... */
+                    document.getElementById('attachment-filename').textContent = `WO${selectedWorkOrder.id}OP${selectedOperation.id}T${Date.now()}`; resetUploadModal(); showModal('upload-attachment-modal');
+                 }
+             }
+        }
+        function completeOperationTasks() { /* ... Keep existing ... */
+             if (selectedOperation) {
+                 selectedOperation.status = 'Completed'; selectedOperation.finishTime = new Date().toLocaleString();
+                 selectOperation(selectedOperation.id); renderOperationsList(selectedWorkOrder.id);
+                 const allOpsComplete = selectedWorkOrder.operations.every(op => op.status === 'Completed');
+                 if (allOpsComplete) {
+                     selectedWorkOrder.status = 'Completed'; selectedWorkOrder.hasAttachment = selectedWorkOrder.operations.some(op => op.attachmentAdded);
+                     selectedWorkOrder.details.finishDate = new Date().toLocaleDateString();
+                     selectWorkOrder(selectedWorkOrder.id); alert(`Work Order ${selectedWorkOrder.id} Completed!`);
+                     const woMainContent = document.getElementById('work-order-main-content');
+                      const detailTabLink = woMainContent?.querySelector('.sub-tab-bar .tab[onclick*="work-detail"]');
+                      if(detailTabLink) { openSubTab({currentTarget: detailTabLink}, 'work-detail', 'work-order-main-content'); }
+                 }
+             }
+        }
+
+        // --- Modal Flow Logic ---
+         document.getElementById('attachment-camera-button').onclick = () => { showModal('image-source-modal'); };
+         document.getElementById('upload-finish-button').onclick = () => {
+             if (selectedOperation) selectedOperation.attachmentAdded = (document.getElementById('attachment-preview-image').style.display === 'block');
+             hideModal('upload-attachment-modal'); completeOperationTasks();
+         };
+         function resetUploadModal() { /* ... Keep existing ... */
+            const preview = document.getElementById('attachment-preview-image'); const button = document.getElementById('attachment-camera-button');
+             if(preview) { preview.src = '#'; preview.style.display = 'none'; } if(button) button.style.display = 'block';
+         }
+         document.getElementById('take-photo').onclick = () => { /* ... Keep existing ... */ hideModal('image-source-modal'); resetCameraModal(); showModal('camera-modal'); };
+         document.getElementById('choose-existing-photo').onclick = () => { /* ... Keep existing ... */ alert("Choose Existing Photo - Not implemented."); hideModal('image-source-modal'); };
+         function resetCameraModal() { /* ... Keep existing ... */
+            const preview = document.getElementById('photo-preview'); const captureBtn = document.getElementById('capture-button');
+            const acceptBtn = document.getElementById('accept-button'); const retakeBtn = document.getElementById('retake-button');
+            if(preview) preview.style.display = 'none'; if(captureBtn) captureBtn.style.display = 'inline-flex';
+            if(acceptBtn) acceptBtn.style.display = 'none'; if(retakeBtn) retakeBtn.style.display = 'none';
+         }
+         document.getElementById('capture-button').onclick = () => { /* ... Keep existing ... */
+            const preview = document.getElementById('photo-preview'); const captureBtn = document.getElementById('capture-button');
+            const acceptBtn = document.getElementById('accept-button'); const retakeBtn = document.getElementById('retake-button');
+            if(preview) { preview.src = 'placeholder-switchgear.jpg'; preview.style.display = 'block'; }
+            if(captureBtn) captureBtn.style.display = 'none'; if(acceptBtn) acceptBtn.style.display = 'inline-flex'; if(retakeBtn) retakeBtn.style.display = 'inline-flex';
+         };
+          document.getElementById('retake-button').onclick = () => { resetCameraModal(); };
+          document.getElementById('accept-button').onclick = () => { /* ... Keep existing ... */
+             hideModal('camera-modal'); const previewAttach = document.getElementById('attachment-preview-image'); const previewCamera = document.getElementById('photo-preview');
+             const cameraButton = document.getElementById('attachment-camera-button'); if(previewAttach && previewCamera) previewAttach.src = previewCamera.src;
+             if(previewAttach) previewAttach.style.display = 'block'; if(cameraButton) cameraButton.style.display = 'none'; showModal('add-photo-modal');
+          };
+          document.getElementById('add-photo-yes').onclick = () => { hideModal('add-photo-modal'); showModal('image-source-modal'); };
+         document.getElementById('add-photo-no').onclick = () => { hideModal('add-photo-modal'); };
+         document.getElementById('km-finish-button').onclick = () => { /* ... Keep existing ... */
+              const kmInput = document.getElementById('km-travelled'); if (selectedOperation && kmInput) { selectedOperation.kilometers = parseInt(kmInput.value) || 0; }
+              hideModal('km-confirm-modal'); completeOperationTasks();
+          };
+         function appendNumber(num) { /* ... Keep existing ... */ const input = document.getElementById('km-travelled'); if (!input) return; if (input.value === '0' && num !== '0') { input.value = num; } else { input.value += num; } }
+         function deleteNumber() { /* ... Keep existing ... */ const input = document.getElementById('km-travelled'); if (!input) return; input.value = input.value.slice(0, -1); if (input.value === '') { input.value = '0'; } }
+
+        // --- Initial Load ---
+        window.onload = function() {
+             const defaultMainTabLink = document.querySelector(".tab-banner .tab.active");
+             if (defaultMainTabLink) {
+                 const defaultMainTabName = defaultMainTabLink.getAttribute('onclick').match(/'([^']+)'/)[1];
+                 openMainTab({ currentTarget: defaultMainTabLink }, defaultMainTabName);
+             } else { // Fallback if no tab is active
+                  const woTabLink = document.querySelector(".tab-banner .tab[onclick*='work']");
+                   if(woTabLink) openMainTab({ currentTarget: woTabLink }, 'work');
+                   else { // Absolute fallback
+                       const firstTab = document.querySelector(".tab-banner .tab");
+                       if(firstTab) {
+                           const firstName = firstTab.getAttribute('onclick').match(/'([^']+)'/)[1];
+                           openMainTab({ currentTarget: firstTab }, firstName);
+                       }
+                   }
+             }
+        };
+
+    </script>
+</body>
+</html>

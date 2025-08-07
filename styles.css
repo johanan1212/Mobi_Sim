@@ -1,0 +1,773 @@
+/* General Styles (Restored from desired version) */
+body {
+    font-family: sans-serif;
+    margin: 0;
+    background-color: #f0f0f0;
+    color: #333;
+    overflow: hidden; /* Prevent body scrollbars */
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: black;
+    color: white;
+    padding: 0 10px;
+    height: 48px;
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 1.2em;
+    text-align: left;
+    flex-grow: 1;
+    padding-left: 10px;
+}
+
+.app-header .sync-button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5em;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+
+/* Tab Banner Styles (Restored from desired version) */
+.tab-banner {
+    display: flex;
+    background-color: black;
+    color: white;
+    justify-content: space-around;
+    padding: 0;
+    border-bottom: 1px solid #444;
+    flex-shrink: 0; /* Prevent banner shrinking */
+}
+
+.tab {
+    padding: 12px 15px;
+    cursor: pointer;
+    font-size: 0.9em;
+    text-align: center;
+    flex-grow: 1;
+    border-right: 1px solid #444;
+    position: relative;
+    text-transform: uppercase; /* Make tabs uppercase */
+}
+.tab:last-child {
+    border-right: none;
+}
+
+.tab.active {
+    background-color: #009688; /* Teal for active main tab */
+    color: white;
+}
+.tab.active::after { /* Underline effect for active tab */
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: white;
+}
+
+
+/* Main Tab Content Styles (Restored from desired version) */
+.main-tab-content {
+    display: none;
+    height: calc(100vh - 48px - 45px); /* Full height minus header and tabs */
+    overflow: hidden; /* Prevent overflow */
+}
+
+.main-tab-content.active {
+    display: block;
+}
+
+/* Container Styles for two-panel layout (Restored from desired version) */
+.container {
+    display: flex;
+    height: calc(100% - 20px); /* Fill parent tab content, minus margin */
+    margin: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Left Panel Styles (Restored from desired version) */
+.left-panel {
+    width: 35%;
+    background-color: #424242; /* Dark Grey */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #333; /* Separator line */
+}
+
+/* Panel Header Base Style */
+.panel-header {
+    padding: 10px;
+    background-color: #333333;
+    color: white;
+    font-size: 0.9em;
+    border-bottom: 1px solid #555;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0; /* Prevent header shrinking */
+}
+/* Specific Header Content Styles */
+.panel-header span { /* For Total count display */
+    font-weight: bold;
+}
+.panel-header .panel-actions { /* Container for icons/buttons */
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Space between action items */
+}
+.panel-header .panel-actions i { /* Action Icons */
+    color: #ccc;
+    cursor: pointer;
+    font-style: normal; /* Remove italics */
+    font-size: 1.1em; /* Slightly larger icons */
+}
+.panel-header .panel-actions i:hover {
+    color: white;
+}
+/* Specific styles for ADD W/O button in WO header */
+.panel-header .panel-actions button.btn-add-wo {
+    background-color: #555;
+    border: 1px solid #888;
+    color: white;
+    font-size: 0.8em;
+    padding: 3px 6px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.panel-header .panel-actions button.btn-add-wo:hover {
+    background-color: #666;
+}
+/* Crew search bar */
+.panel-header .search-bar {
+    display: flex;
+    align-items: center;
+    background-color: #555;
+    padding: 3px 5px;
+    border-radius: 3px;
+    flex-grow: 1; /* Take available space */
+}
+.panel-header .search-bar input {
+    background: transparent;
+    border: none;
+    color: white;
+    flex-grow: 1;
+    font-size: 0.9em;
+    outline: none;
+}
+.panel-header .search-bar input::placeholder {
+    color: #bbb;
+}
+.panel-header .search-bar i {
+    color: #bbb;
+    cursor: pointer;
+}
+
+/* List Styles (Left Panel - Base) */
+.left-panel ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto; /* Enable scrolling */
+    flex-grow: 1; /* Allow list to take remaining space */
+}
+
+/* List Item Base Style */
+.left-panel li {
+    padding: 10px;
+    border-bottom: 1px solid #555; /* Separator */
+    cursor: pointer;
+    font-size: 0.9em;
+    display: flex;
+    align-items: flex-start; /* Align icon to top of text block */
+    gap: 10px; /* Space between icon and content */
+}
+.left-panel li.selected {
+    background-color: #007bff; /* Blue highlight for selected */
+    color: white;
+}
+.left-panel li:hover {
+    background-color: #616161; /* Slightly lighter grey on hover */
+}
+
+/* Item Icon & Content Base Styles (Combine Notif & WO) */
+.item-icon {
+    font-size: 1.2em;
+    width: 24px; /* Fixed width */
+    text-align: center;
+    flex-shrink: 0; /* Prevent icon shrinking */
+    margin-top: 2px; /* Align icon slightly better with first line of text */
+}
+.item-icon i {
+     font-style: normal;
+     display: inline-block;
+     line-height: 1; /* Ensure icon fits vertically */
+}
+.item-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-grow: 1;
+    line-height: 1.3; /* Adjust line spacing */
+}
+.item-content .item-title {
+    font-weight: bold;
+    font-size: 1em;
+    margin-bottom: 2px;
+}
+.item-content .item-info,
+.item-content .item-status,
+.item-content .item-date {
+    font-size: 0.8em;
+    color: #ccc;
+}
+.left-panel li.selected .item-info,
+.left-panel li.selected .item-status,
+.left-panel li.selected .item-date {
+    color: #e0e0e0; /* Lighter text when selected */
+}
+.item-info span, .item-status span {
+    margin-right: 5px; /* Spacing between info parts */
+}
+
+/* Notification Item Specific Icon Styles */
+.notification-item .item-icon .icon-play { color: #ffeb3b; }
+.notification-item .item-icon .icon-check { color: #ffeb3b; background-color: #007bff; padding: 2px; border-radius: 3px;}
+.notification-item .item-icon .icon-pause { color: #ffc107;}
+
+/* Work Order Item Specific Icon Styles */
+.workorder-item .item-icon .icon-wo-check { color: #007bff; font-size: 1.1em; } /* Blue check */
+.workorder-item .item-icon .icon-wo-pending { color: #ffc107; } /* Yellow clock/pending */
+.workorder-item .item-icon .icon-wo-received { color: #42A5F5; } /* Light blue download */
+.workorder-item .item-icon .icon-wo-hold { color: #ffc107; } /* Yellow pause */
+
+
+/* Right Panel Styles (Restored from desired version) */
+.right-panel {
+    width: 65%;
+    padding: 0; /* Let inner elements handle padding */
+    display: flex;
+    flex-direction: column; /* Stack header, tabs, content */
+    background-color: #f5f5f5; /* Default light grey background */
+}
+#notifications .right-panel { background-color: #ffeb3b; } /* Specific: Yellow for Notifications */
+
+
+/* Right Panel Header */
+.right-panel-header {
+    background-color: #333333;
+    color: white;
+    padding: 10px 15px;
+    font-size: 1em;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #222;
+    min-height: 20px;
+    flex-shrink: 0; /* Prevent shrinking */
+}
+.right-panel-header .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.right-panel-header .header-actions button {
+    background-color: #555;
+    color: white;
+    border: 1px solid #777;
+    padding: 3px 8px;
+    font-size: 0.75em; /* Smaller button text */
+    border-radius: 3px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+.right-panel-header .header-actions button:hover {
+    background-color: #666;
+}
+.right-panel-header .header-actions .icon-clip { /* Attachment icon */
+    font-size: 1.3em; /* Larger clip */
+    color: #ccc;
+    cursor: pointer;
+    display: none; /* Hidden by default */
+}
+.right-panel-header .header-actions .icon-clip.visible {
+    display: inline-block; /* Show when attachment exists */
+}
+
+
+/* Sub Tab Bar Styles (Restored from desired version) */
+.sub-tab-bar {
+    display: flex;
+    background-color: #212121; /* Darker Grey */
+    color: white;
+    overflow: hidden;
+    flex-shrink: 0; /* Prevent shrinking */
+}
+/* Apply base .tab styles from main banner */
+.sub-tab-bar .tab {
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 0.9em;
+    text-align: center;
+    flex-grow: 1;
+    border-right: 1px solid #424242;
+    position: relative;
+    background-color: transparent; /* Override main tab active color */
+    text-transform: uppercase;
+}
+.sub-tab-bar .tab:last-child { border-right: none; }
+.sub-tab-bar .tab.active {
+    background-color: #009688; /* Teal for active sub-tab */
+    color: white;
+}
+.sub-tab-bar .tab.active::after { /* Underline effect */
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: white;
+}
+
+/* Sub-Tab Content Area - CRITICAL FIX */
+#work-order-main-content, #notification-main-content {
+    flex-grow: 1; /* Allow this wrapper to fill space */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Prevent its own scrollbars */
+}
+
+.sub-tab-content {
+    display: none !important; /* Hide inactive tabs forcefully */
+    flex-grow: 1; /* Take remaining vertical space IN THE WRAPPER */
+    overflow: hidden; /* Let details-content-area scroll */
+    flex-direction: column; /* Stack elements inside if needed */
+}
+.sub-tab-content.active {
+    display: flex !important; /* Show active tab using flex */
+}
+
+
+/* Details Content Padding and Background Wrapper */
+.details-content-area {
+    padding: 15px;
+    flex-grow: 1;
+    overflow-y: auto; /* Scroll within padded area if needed */
+}
+/* Apply specific backgrounds */
+#notifications .right-panel .details-content-area { background-color: #ffeb3b; }
+#work .right-panel .details-content-area { background-color: #f5f5f5; }
+
+
+/* Details Grid (Shared) */
+.notification-details {
+    display: grid;
+    grid-template-columns: auto 1fr; /* Label | Value */
+    gap: 8px 12px;
+    font-size: 0.9em;
+    margin-bottom: 15px;
+}
+.notification-details label {
+    font-weight: bold;
+    color: #333;
+    text-align: right;
+    padding-right: 5px;
+    white-space: nowrap;
+}
+.notification-details div { /* Value display */
+    color: #555;
+    background-color: #fff;
+    padding: 5px 8px;
+    border-radius: 3px;
+    border: 1px solid #ddd;
+    min-height: 20px; /* Ensure empty fields are visible */
+    display: flex;
+    align-items: center;
+    word-break: break-word; /* Prevent long text overflowing */
+}
+.notification-details div input[type="checkbox"] {
+    margin: 0 5px 0 0; /* Space checkbox */
+}
+
+/* Section Titles */
+.details-content-area h3 {
+     font-size: 1.1em; /* Slightly larger titles */
+     margin-top: 0;
+     margin-bottom: 12px;
+     color: #333;
+     padding-bottom: 5px;
+     border-bottom: 1px solid #ccc;
+}
+/* Specific section in Notification view */
+.work-order-details-section {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px solid #007bff; /* Blue line separator */
+}
+
+
+/* Panel Footer (Buttons - Base Style) */
+.panel-footer {
+    padding: 10px 15px; /* Standard padding */
+    background-color: #e0e0e0;
+    border-top: 1px solid #ccc;
+    text-align: right;
+    flex-shrink: 0; /* Prevent footer shrinking */
+}
+.panel-footer button {
+    padding: 8px 20px;
+    margin-left: 10px;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.9em; /* Match subtab font size */
+}
+/* Specific Button Colors */
+#notifications #btn-notification-start { background-color: #4CAF50; /* Green */ }
+#notifications #btn-notification-finish { background-color: #007bff; /* Blue */ }
+#work-order-footer button { /* Style WO footer buttons */
+     background-color: #6c757d; /* Default grey for WO footer buttons */
+}
+#work-order-footer button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+
+/* Crew List Styles (Restored from desired version) */
+#crew .container { padding: 0; margin: 0; height: 100%; } /* Override container to fill */
+#crew .left-panel { width: 100%; border-right: none; } /* Crew uses full width */
+#crew .panel-header .search-bar { margin-left: 0; }
+
+.crew-list-container {
+    overflow-y: auto;
+    flex-grow: 1;
+    background-color: #fff; /* White background for list */
+}
+.crew-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee; /* Lighter separator */
+    font-size: 1em;
+    color: #333;
+    background: none; /* Remove left-panel background inherit */
+}
+.crew-item:last-child { border-bottom: none; }
+.crew-item .crew-status {
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 10px; /* More rounded status */
+    cursor: pointer;
+    font-size: 0.9em;
+    min-width: 40px; /* Ensure 'In'/'Out' have space */
+    text-align: center;
+}
+.crew-item .crew-status[data-status="In"] { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;}
+.crew-item .crew-status[data-status="Out"] { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;}
+
+
+/* ====== Operations View Specific CSS ====== */
+/* Ensure the Operations tab content fills the space */
+#work-operations {
+    padding: 0;
+    height: 100%;
+    /* display: flex; Let active class handle display */
+}
+
+/* Override padding for Ops tab details area, let nested container handle layout */
+#work-operations > .details-content-area {
+     padding: 0;
+     overflow: hidden; /* Let nested manage scroll */
+ }
+
+/* The nested container within the Operations tab */
+#work-operations .container {
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    width: 100%;
+    height: 100%; /* Fill the no-padding details area */
+}
+
+/* Operations Left Panel (List) */
+#operations-left-panel {
+    width: 40%;
+    background-color: #e9ecef; /* Lighter grey for op list background */
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #ccc;
+    height: 100%; /* Fill nested container height */
+}
+
+/* Operations Right Panel (Details) */
+#operations-right-panel {
+    width: 60%;
+    background-color: #ffffff; /* White background */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0; /* Let header/content/footer handle padding */
+}
+
+/* Header inside the op list */
+#operations-left-panel .panel-header {
+    background-color: #dee2e6; /* Header background */
+    color: #333;
+    border-bottom: 1px solid #ccc;
+    font-weight: bold;
+    padding: 8px 10px;
+    flex-shrink: 0;
+}
+#operations-left-panel .panel-header .panel-actions button { /* ADD button */
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 4px 10px;
+    font-size: 0.8em;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: bold;
+}
+#operations-left-panel .panel-header .panel-actions button:hover {
+    background-color: #0056b3;
+}
+
+/* Operations List UL */
+#operations-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+/* Operation List Item LI */
+.operation-item {
+    padding: 8px 10px;
+    border-bottom: 1px solid #ccc;
+    cursor: pointer;
+    font-size: 0.9em;
+    display: flex;
+    align-items: flex-start; /* Align icon with top */
+    gap: 8px;
+    color: #333;
+}
+.operation-item:hover { background-color: #f8f9fa; }
+.operation-item.selected {
+    background-color: #007bff; /* Blue selection */
+    color: white;
+}
+.operation-item.selected .item-op-desc,
+.operation-item.selected .item-op-wc,
+.operation-item.selected .item-op-time {
+    color: #e0e0e0;
+}
+
+/* Operation Item Icons */
+.operation-item .item-icon { margin-right: 0; font-size: 1.1em; width: 20px; }
+.operation-item .item-icon i { font-style: normal; }
+.operation-item .item-icon .icon-op-play { color: #4CAF50; }
+.operation-item .item-icon .icon-op-pause { color: #ffc107; }
+.operation-item .item-icon .icon-op-check { color: #007bff; }
+.operation-item .item-icon .icon-op-pending { color: #6c757d; }
+
+/* Operation Item Content Structure */
+.operation-item .item-content { line-height: 1.3; }
+.operation-item .item-content .item-op-info-line { display: flex; align-items: baseline; margin-bottom: 2px; }
+.operation-item .item-content .item-op-id { font-weight: bold; margin-right: 5px; font-size: 1em;}
+.operation-item .item-content .item-op-desc { font-size: 1em; flex-grow: 1; }
+.operation-item .item-content .item-op-wc,
+.operation-item .item-content .item-op-time { font-size: 0.8em; color: #666; }
+
+/* Operation Details Panel Header */
+#operations-right-panel > .panel-header { /* Target direct child */
+    background-color: #343a40; /* Darker Header */
+    color: white;
+    padding: 8px 12px; /* Adjust padding */
+    flex-shrink: 0;
+}
+#operations-right-panel > .panel-header .header-actions button { /* Edit/Action */
+    background-color: #6c757d; /* Grey buttons */
+    color: white;
+    border: 1px solid #5a6268;
+     padding: 3px 8px;
+    font-size: 0.75em;
+    border-radius: 3px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+#operations-right-panel > .panel-header .header-actions button:hover {
+     background-color: #5a6268;
+}
+
+/* Ops details content area (inherits .details-content-area padding) */
+#operation-details-content {
+    flex-grow: 1; /* Allow content to fill space */
+    overflow-y: auto; /* Scroll if needed */
+    background-color: #fff; /* Ensure white background */
+}
+
+/* Operation Notes Section */
+.operation-notes-section {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+.operation-notes-section h4 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 1em;
+    color: #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.operation-notes-section h4 button {
+    font-size: 0.8em;
+    padding: 3px 8px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    font-weight: bold;
+}
+.operation-notes-text {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    padding: 10px;
+    min-height: 60px;
+    font-size: 0.9em;
+    color: #495057;
+    white-space: pre-wrap;
+    border-radius: 3px;
+}
+
+/* Operation Details Footer/Buttons */
+#operations-right-panel > .panel-footer { /* Target direct child */
+    background-color: #f8f9fa; /* Lighter footer */
+    border-top: 1px solid #dee2e6;
+    text-align: center;
+    padding: 8px;
+    flex-shrink: 0;
+}
+#operations-right-panel > .panel-footer button {
+    padding: 10px 25px;
+    margin: 0 5px;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    min-width: 80px;
+    font-size: 1em;
+}
+#btn-op-start { background-color: #28a745; }
+#btn-op-pause { background-color: #ffc107; }
+#btn-op-finish { background-color: #007bff; }
+
+#operations-right-panel > .panel-footer button:disabled {
+    background-color: #adb5bd;
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+/* ====== END OF Operations View Specific CSS ====== */
+
+
+/* --- MODAL STYLES (Keep all from previous version) --- */
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.6); }
+.modal-content { background-color: #fefefe; margin: 10% auto; padding: 0; border: 1px solid #888; width: 90%; max-width: 500px; border-radius: 5px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); display: flex; flex-direction: column; }
+.modal-header { padding: 10px 15px; background-color: #343a40; color: white; font-weight: bold; border-bottom: 1px solid #495057; border-radius: 5px 5px 0 0; display: flex; justify-content: space-between; align-items: center; }
+.modal-header .modal-title { font-size: 1.1em; }
+.modal-header .modal-close { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; line-height: 1; }
+.modal-header .modal-close:hover, .modal-header .modal-close:focus { color: white; text-decoration: none; }
+.modal-header button { background: none; border: 1px solid #888; color: white; padding: 4px 10px; border-radius: 3px; cursor: pointer; font-size: 0.9em; margin-left: 10px; font-weight: bold; text-transform: uppercase;}
+.modal-header button.finish { border-color: #fff; }
+.modal-header button.cancel { border-color: #aaa; }
+.modal-body { padding: 20px; text-align: center; overflow-y: auto; flex-grow: 1; }
+.modal-body p { margin-bottom: 15px; font-size: 1em; text-align: center; }
+.modal-body #modal-message { font-weight: bold; font-size: 1.1em; margin-bottom: 10px;}
+.modal-actions { padding: 15px; text-align: center; border-top: 1px solid #eee; background-color: #f8f9fa; border-radius: 0 0 5px 5px;}
+.modal-actions button { padding: 10px 25px; margin: 5px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 1em; }
+#modal-btn-yes { background-color: #28a745; color: white; }
+#modal-btn-no { background-color: #dc3545; color: white; }
+/* Upload Attachment Modal Specifics */
+#upload-attachment-modal .modal-body { background-color: #e9ecef; text-align: center; padding: 15px;}
+#upload-attachment-modal .file-info { display: flex; justify-content: space-between; padding: 8px 10px; background-color: #fff; border-bottom: 1px solid #ddd; margin-bottom: 15px; font-size: 0.9em;}
+#upload-attachment-modal .file-info label { font-weight: bold; color: #007bff; }
+#upload-attachment-modal .file-info span { color: #555; }
+#attachment-preview-area { min-height: 150px; background-color: #fff; border: 1px dashed #ccc; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; position: relative; }
+#attachment-preview-area img { max-width: 95%; max-height: 160px; display: none; }
+#attachment-preview-area .camera-icon-button { font-size: 3em; color: #007bff; cursor: pointer; background: none; border: none; }
+#attachment-instructions { font-size: 0.8em; color: #666; text-align: left; margin-top: 10px; }
+#attachment-instructions p { text-align: left; font-weight: bold; margin-bottom: 5px;}
+#attachment-instructions ul { margin: 5px 0 0 15px; padding: 0; list-style-position: inside;}
+/* Select Image Source Modal Specifics */
+#image-source-modal .modal-content { max-width: 400px;}
+#image-source-modal .modal-header { justify-content: center;}
+#image-source-modal .modal-body button { display: block; width: 100%; padding: 12px; margin-bottom: 10px; font-size: 1em; background-color: #f8f9fa; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; text-align: center; }
+#image-source-modal .modal-body button:hover { background-color: #e2e6ea; }
+#image-source-modal .modal-body button:last-child { background-color: #6c757d; color: white; border-color: #6c757d; }
+#image-source-modal .modal-body button:last-child:hover { background-color: #5a6268; }
+/* Camera Modal Specifics */
+#camera-modal .modal-content { max-width: 600px; height: 80vh; }
+#camera-modal .modal-body { padding: 0; position: relative; background-color: black; display: flex; flex-direction: column;}
+#camera-viewfinder { width: 100%; flex-grow: 1; background-color: #222; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #555; }
+#camera-viewfinder img#photo-preview { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; display: none; }
+#camera-controls { padding: 10px 0; background-color: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; gap: 30px; flex-shrink: 0;}
+#camera-controls button { background-color: rgba(255, 255, 255, 0.9); border: 2px solid white; border-radius: 50%; width: 60px; height: 60px; cursor: pointer; font-size: 1.8em; display: flex; align-items: center; justify-content: center; padding: 0; line-height: 1; }
+#camera-controls button:active { background-color: rgba(200, 200, 200, 0.9); }
+#camera-controls button#capture-button { color: #333; }
+#camera-controls button#accept-button { display: none; color: #28a745; border-color: #28a745;}
+#camera-controls button#retake-button { display: none; color: #dc3545; border-color: #dc3545;}
+#camera-modal .modal-header .camera-cancel { position: static; background: none; border: none; color: #aaa; font-size: 1.5em; cursor: pointer; padding: 5px; margin-left: auto;}
+#camera-modal .modal-header .camera-cancel:hover { color: white; }
+/* Add Photo Modal Specifics */
+#add-photo-modal .modal-content { max-width: 400px; }
+#add-photo-modal .modal-header { justify-content: center;}
+/* KM Confirmation Modal Specifics */
+#km-confirm-modal .modal-body { padding-bottom: 0;}
+#km-confirm-modal .modal-body .form-grid { display: grid; grid-template-columns: auto 1fr; gap: 10px 15px; align-items: center; }
+#km-confirm-modal label { font-weight: bold; text-align: right; font-size: 0.9em; }
+#km-confirm-modal input[type="text"], #km-confirm-modal input[type="number"] { padding: 5px 8px; border: 1px solid #ccc; border-radius: 3px; background-color: #fff; width: 100%; box-sizing: border-box; font-size: 0.9em; }
+#km-confirm-modal input:read-only { background-color: #e9ecef; cursor: not-allowed; }
+#km-confirm-modal .info-text { grid-column: 1 / -1; font-size: 0.85em; color: #666; margin-top: 10px; text-align: center; }
+/* KM NumPad */
+#number-pad-container { background-color: #d1d5db; padding: 10px; margin: 15px -20px 0 -20px; border-radius: 0 0 5px 5px;}
+#number-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+#number-pad button { padding: 15px; font-size: 1.2em; background-color: #fff; border: 1px solid #b0b4ba; border-radius: 5px; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.1); }
+#number-pad button:active { background-color: #e5e7eb; }
+#number-pad .numpad-zero { grid-column: 2 / 3; }
+#number-pad .numpad-delete { background-color: #e5e7eb; font-size: 1.5em; }
+#number-pad .numpad-done { grid-column: 3 / 4; grid-row: 4 / 5; background-color: #6c757d; color: white; font-size: 1em; font-weight: bold; }
+
+
+/* Placeholder Icons */
+.icon-sort::before { content: '⇅'; }
+.icon-filter::before { content: '▼'; }
+.icon-search::before { content: '🔍'; }
+.icon-clip::before { content: '📎'; }
+.icon-camera::before { content: '📷'; }
+.icon-save::before { content: '💾'; }
+.icon-cancel::before { content: '❌'; }

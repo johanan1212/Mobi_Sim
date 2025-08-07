@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Corrective Maintenance</title>
+    <!-- Add Font Awesome or other icon library if desired -->
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> -->
+    <style>
+/* General Styles (Restored from desired version) */
+body {
+    font-family: sans-serif;
+    margin: 0;
+    background-color: #f0f0f0;
+    color: #333;
+    overflow: hidden; /* Prevent body scrollbars */
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: black;
+    color: white;
+    padding: 0 10px;
+    height: 48px;
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 1.2em;
+    text-align: left;
+    flex-grow: 1;
+    padding-left: 10px;
+}
+
+.app-header .sync-button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5em;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+
+/* Tab Banner Styles (Restored from desired version) */
+.tab-banner {
+    display: flex;
+    background-color: black;
+    color: white;
+    justify-content: space-around;
+    padding: 0;
+    border-bottom: 1px solid #444;
+    flex-shrink: 0; /* Prevent banner shrinking */
+}
+
+.tab {
+    padding: 12px 15px;
+    cursor: pointer;
+    font-size: 0.9em;
+    text-align: center;
+    flex-grow: 1;
+    border-right: 1px solid #444;
+    position: relative;
+    text-transform: uppercase; /* Make tabs uppercase */
+}
+.tab:last-child {
+    border-right: none;
+}
+
+.tab.active {
+    background-color: #009688; /* Teal for active main tab */
+    color: white;
+}
+.tab.active::after { /* Underline effect for active tab */
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: white;
+}
+
+
+/* Main Tab Content Styles (Restored from desired version) */
+.main-tab-content {
+    display: none;
+    height: calc(100vh - 48px - 45px); /* Full height minus header and tabs */
+    overflow: hidden; /* Prevent overflow */
+}
+
+.main-tab-content.active {
+    display: block;
+}
+
+/* Container Styles for two-panel layout (Restored from desired version) */
+.container {
+    display: flex;
+    height: calc(100% - 20px); /* Fill parent tab content, minus margin */
+    margin: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Left Panel Styles (Restored from desired version) */
+.left-panel {
+    width: 35%;
+    background-color: #424242; /* Dark Grey */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #333; /* Separator line */
+}
+
+/* Panel Header Base Style */
+.panel-header {
+    padding: 10px;
+    background-color: #333333;
+    color: white;
+    font-size: 0.9em;
+    border-bottom: 1px solid #555;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0; /* Prevent header shrinking */
+}
+/* Specific Header Content Styles */
+.panel-header span { /* For Total count display */
+    font-weight: bold;
+}
+.panel-header .panel-actions { /* Container for icons/buttons */
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Space between action items */
+}
+.panel-header .panel-actions i { /* Action Icons */
+    color: #ccc;
+    cursor: pointer;
+    font-style: normal; /* Remove italics */
+    font-size: 1.1em; /* Slightly larger icons */
+}
+.panel-header .panel-actions i:hover {
+    color: white;
+}
+/* Specific styles for ADD W/O button in WO header */
+.panel-header .panel-actions button.btn-add-wo {
+    background-color: #555;
+    border: 1px solid #888;
+    color: white;
+    font-size: 0.8em;
+    padding: 3px 6px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.panel-header .panel-actions button.btn-add-wo:hover {
+    background-color: #666;
+}
+/* Crew search bar */
+.panel-header .search-bar {
+    display: flex;
+    align-items: center;
+    background-color: #555;
+    padding: 3px 5px;
+    border-radius: 3px;
+    flex-grow: 1; /* Take available space */
+}
+.panel-header .search-bar input {
+    background: transparent;
+    border: none;
+    color: white;
+    flex-grow: 1;
+    font-size: 0.9em;
+    outline: none;
+}
+.panel-header .search-bar input::placeholder {
+    color: #bbb;
+}
+.panel-header .search-bar i {
+    color: #bbb;
+    cursor: pointer;
+}
+
+/* List Styles (Left Panel - Base) */
+.left-panel ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto; /* Enable scrolling */
+    flex-grow: 1; /* Allow list to take remaining space */
+}
+
+/* List Item Base Style */
+.left-panel li {
+    padding: 10px;
+    border-bottom: 1px solid #555; /* Separator */
+    cursor: pointer;
+    font-size: 0.9em;
+    display: flex;
+    align-items: flex-start; /* Align icon to top of text block */
+    gap: 10px; /* Space between icon and content */
+}
+.left-panel li.selected {
+    background-color: #007bff; /* Blue highlight for selected */
+    color: white;
+}
+.left-panel li:hover {
+    background-color: #616161; /* Slightly lighter grey on hover */
+}
+
+/* Item Icon & Content Base Styles (Combine Notif & WO) */
+.item-icon {
+    font-size: 1.2em;
+    width: 24px; /* Fixed width */
+    text-align: center;
+    flex-shrink: 0; /* Prevent icon shrinking */
+    margin-top: 2px; /* Align icon slightly better with first line of text */
+}
+.item-icon i {
+     font-style: normal;
+     display: inline-block;
+     line-height: 1; /* Ensure icon fits vertically */
+}
+.item-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-grow: 1;
+    line-height: 1.3; /* Adjust line spacing */
+}
+.item-content .item-title {
+    font-weight: bold;
+    font-size: 1em;
+    margin-bottom: 2px;
+}
+.item-content .item-info,
+.item-content .item-status,
+.item-content .item-date {
+    font-size: 0.8em;
+    color: #ccc;
+}
+.left-panel li.selected .item-info,
+.left-panel li.selected .item-status,
+.left-panel li.selected .item-date {
+    color: #e0e0e0; /* Lighter text when selected */
+}
+.item-info span, .item-status span {
+    margin-right: 5px; /* Spacing between info parts */
+}
+
+/* Notification Item Specific Icon Styles */
+.notification-item .item-icon .icon-play { color: #ffeb3b; }
+.notification-item .item-icon .icon-check { color: #ffeb3b; background-color: #007bff; padding: 2px; border-radius: 3px;}
+.notification-item .item-icon .icon-pause { color: #ffc107;}
+
+/* Work Order Item Specific Icon Styles */
+.workorder-item .item-icon .icon-wo-check { color: #007bff; font-size: 1.1em; } /* Blue check */
+.workorder-item .item-icon .icon-wo-pending { color: #ffc107; } /* Yellow clock/pending */
+.workorder-item .item-icon .icon-wo-received { color: #42A5F5; } /* Light blue download */
+.workorder-item .item-icon .icon-wo-hold { color: #ffc107; } /* Yellow pause */
+
+
+/* Right Panel Styles (Restored from desired version) */
+.right-panel {
+    width: 65%;
+    padding: 0; /* Let inner elements handle padding */
+    display: flex;
+    flex-direction: column; /* Stack header, tabs, content */
+    background-color: #f5f5f5; /* Default light grey background */
+}
+#notifications .right-panel { background-color: #ffeb3b; } /* Specific: Yellow for Notifications */
+
+
+/* Right Panel Header */
+.right-panel-header {
+    background-color: #333333;
+    color: white;
+    padding: 10px 15px;
+    font-size: 1em;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #222;
+    min-height: 20px;
+    flex-shrink: 0; /* Prevent shrinking */
+}
+.right-panel-header .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.right-panel-header .header-actions button {
+    background-color: #555;
+    color: white;
+    border: 1px solid #777;
+    padding: 3px 8px;
+    font-size: 0.75em; /* Smaller button text */
+    border-radius: 3px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+.right-panel-header .header-actions button:hover {
+    background-color: #666;
+}
+.right-panel-header .header-actions .icon-clip { /* Attachment icon */
+    font-size: 1.3em; /* Larger clip */
+    color: #ccc;
+    cursor: pointer;
+    display: none; /* Hidden by default */
+}
+.right-panel-header .header-actions .icon-clip.visible {
+    display: inline-block; /* Show when attachment exists */
+}
+
+
+/* Sub Tab Bar Styles (Restored from desired version) */
+.sub-tab-bar {
+    display: flex;
+    background-color: #212121; /* Darker Grey */
+    color: white;
+    overflow: hidden;
+    flex-shrink: 0; /* Prevent shrinking */
+}
+/* Apply base .tab styles from main banner */
+.sub-tab-bar .tab {
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 0.9em;
+    text-align: center;
+    flex-grow: 1;
+    border-right: 1px solid #424242;
+    position: relative;
+    background-color: transparent; /* Override main tab active color */
+    text-transform: uppercase;
+}
+.sub-tab-bar .tab:last-child { border-right: none; }
+.sub-tab-bar .tab.active {
+    background-color: #009688; /* Teal for active sub-tab */
+    color: white;
+}
+.sub-tab-bar .tab.active::after { /* Underline effect */
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: white;
+}
+
+/* Sub-Tab Content Area - CRITICAL FIX */
+#work-order-main-content, #notification-main-content {
+    flex-grow: 1; /* Allow this wrapper to fill space */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Prevent its own scrollbars */
+}
+
+.sub-tab-content {
+    display: none !important; /* Hide inactive tabs forcefully */
+    flex-grow: 1; /* Take remaining vertical space IN THE WRAPPER */
+    overflow: hidden; /* Let details-content-area scroll */
+    flex-direction: column; /* Stack elements inside if needed */
+}
+.sub-tab-content.active {
+    display: flex !important; /* Show active tab using flex */
+}
+
+
+/* Details Content Padding and Background Wrapper */
+.details-content-area {
+    padding: 15px;
+    flex-grow: 1;
+    overflow-y: auto; /* Scroll within padded area if needed */
+}
+/* Apply specific backgrounds */
+#notifications .right-panel .details-content-area { background-color: #ffeb3b; }
+#work .right-panel .details-content-area { background-color: #f5f5f5; }
+
+
+/* Details Grid (Shared) */
+.notification-details {
+    display: grid;
+    grid-template-columns: auto 1fr; /* Label | Value */
+    gap: 8px 12px;
+    font-size: 0.9em;
+    margin-bottom: 15px;
+}
+.notification-details label {
+    font-weight: bold;
+    color: #333;
+    text-align: right;
+    padding-right: 5px;
+    white-space: nowrap;
+}
+.notification-details div { /* Value display */
+    color: #555;
+    background-color: #fff;
+    padding: 5px 8px;
+    border-radius: 3px;
+    border: 1px solid #ddd;
+    min-height: 20px; /* Ensure empty fields are visible */
+    display: flex;
+    align-items: center;
+    word-break: break-word; /* Prevent long text overflowing */
+}
+.notification-details div input[type="checkbox"] {
+    margin: 0 5px 0 0; /* Space checkbox */
+}
+
+/* Section Titles */
+.details-content-area h3 {
+     font-size: 1.1em; /* Slightly larger titles */
+     margin-top: 0;
+     margin-bottom: 12px;
+     color: #333;
+     padding-bottom: 5px;
+     border-bottom: 1px solid #ccc;
+}
+/* Specific section in Notification view */
+.work-order-details-section {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px solid #007bff; /* Blue line separator */
+}
+
+
+/* Panel Footer (Buttons - Base Style) */
+.panel-footer {
+    padding: 10px 15px; /* Standard padding */
+    background-color: #e0e0e0;
+    border-top: 1px solid #ccc;
+    text-align: right;
+    flex-shrink: 0; /* Prevent footer shrinking */
+}
+.panel-footer button {
+    padding: 8px 20px;
+    margin-left: 10px;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.9em; /* Match subtab font size */
+}
+/* Specific Button Colors */
+#notifications #btn-notification-start { background-color: #4CAF50; /* Green */ }
+#notifications #btn-notification-finish { background-color: #007bff; /* Blue */ }
+#work-order-footer button { /* Style WO footer buttons */
+     background-color: #6c757d; /* Default grey for WO footer buttons */
+}
+#work-order-footer button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+
+/* Crew List Styles (Restored from desired version) */
+#crew .container { padding: 0; margin: 0; height: 100%; } /* Override container to fill */
+#crew .left-panel { width: 100%; border-right: none; } /* Crew uses full width */
+#crew .panel-header .search-bar { margin-left: 0; }
+
+.crew-list-container {
+    overflow-y: auto;
+    flex-grow: 1;
+    background-color: #fff; /* White background for list */
+}
+.crew-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee; /* Lighter separator */
+    font-size: 1em;
+    color: #333;
+    background: none; /* Remove left-panel background inherit */
+}
+.crew-item:last-child { border-bottom: none; }
+.crew-item .crew-status {
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 10px; /* More rounded status */
+    cursor: pointer;
+    font-size: 0.9em;
+    min-width: 40px; /* Ensure 'In'/'Out' have space */
+    text-align: center;
+}
+.crew-item .crew-status[data-status="In"] { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;}
+.crew-item .crew-status[data-status="Out"] { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;}
+
+
+/* ====== Operations View Specific CSS ====== */
+/* Ensure the Operations tab content fills the space */
+#work-operations {
+    padding: 0;
+    height: 100%;
+    /* display: flex; Let active class handle display */
+}
+
+/* Override padding for Ops tab details area, let nested container handle layout */
+#work-operations > .details-content-area {
+     padding: 0;
+     overflow: hidden; /* Let nested manage scroll */
+ }
+
+/* The nested container within the Operations tab */
+#work-operations .container {
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    width: 100%;
+    height: 100%; /* Fill the no-padding details area */
+}
+
+/* Operations Left Panel (List) */
+#operations-left-panel {
+    width: 40%;
+    background-color: #e9ecef; /* Lighter grey for op list background */
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #ccc;
+    height: 100%; /* Fill nested container height */
+}
+
+/* Operations Right Panel (Details) */
+#operations-right-panel {
+    width: 60%;
+    background-color: #ffffff; /* White background */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0; /* Let header/content/footer handle padding */
+}
+
+/* Header inside the op list */
+#operations-left-panel .panel-header {
+    background-color: #dee2e6; /* Header background */
+    color: #333;
+    border-bottom: 1px solid #ccc;
+    font-weight: bold;
+    padding: 8px 10px;
+    flex-shrink: 0;
+}
+#operations-left-panel .panel-header .panel-actions button { /* ADD button */
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 4px 10px;
+    font-size: 0.8em;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: bold;
+}
+#operations-left-panel .panel-header .panel-actions button:hover {
+    background-color: #0056b3;
+}
+
+/* Operations List UL */
+#operations-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+/* Operation List Item LI */
+.operation-item {
+    padding: 8px 10px;
+    border-bottom: 1px solid #ccc;
+    cursor: pointer;
+    font-size: 0.9em;
+    display: flex;
+    align-items: flex-start; /* Align icon with top */
+    gap: 8px;
+    color: #333;
+}
+.operation-item:hover { background-color: #f8f9fa; }
+.operation-item.selected {
+    background-color: #007bff; /* Blue selection */
+    color: white;
+}
+.operation-item.selected .item-op-desc,
+.operation-item.selected .item-op-wc,
+.operation-item.selected .item-op-time {
+    color: #e0e0e0;
+}
+
+/* Operation Item Icons */
+.operation-item .item-icon { margin-right: 0; font-size: 1.1em; width: 20px; }
+.operation-item .item-icon i { font-style: normal; }
+.operation-item .item-icon .icon-op-play { color: #4CAF50; }
+.operation-item .item-icon .icon-op-pause { color: #ffc107; }
+.operation-item .item-icon .icon-op-check { color: #007bff; }
+.operation-item .item-icon .icon-op-pending { color: #6c757d; }
+
+/* Operation Item Content Structure */
+.operation-item .item-content { line-height: 1.3; }
+.operation-item .item-content .item-op-info-line { display: flex; align-items: baseline; margin-bottom: 2px; }
+.operation-item .item-content .item-op-id { font-weight: bold; margin-right: 5px; font-size: 1em;}
+.operation-item .item-content .item-op-desc { font-size: 1em; flex-grow: 1; }
+.operation-item .item-content .item-op-wc,
+.operation-item .item-content .item-op-time { font-size: 0.8em; color: #666; }
+
+/* Operation Details Panel Header */
+#operations-right-panel > .panel-header { /* Target direct child */
+    background-color: #343a40; /* Darker Header */
+    color: white;
+    padding: 8px 12px; /* Adjust padding */
+    flex-shrink: 0;
+}
+#operations-right-panel > .panel-header .header-actions button { /* Edit/Action */
+    background-color: #6c757d; /* Grey buttons */
+    color: white;
+    border: 1px solid #5a6268;
+     padding: 3px 8px;
+    font-size: 0.75em;
+    border-radius: 3px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+#operations-right-panel > .panel-header .header-actions button:hover {
+     background-color: #5a6268;
+}
+
+/* Ops details content area (inherits .details-content-area padding) */
+#operation-details-content {
+    flex-grow: 1; /* Allow content to fill space */
+    overflow-y: auto; /* Scroll if needed */
+    background-color: #fff; /* Ensure white background */
+}
+
+/* Operation Notes Section */
+.operation-notes-section {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+.operation-notes-section h4 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 1em;
+    color: #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.operation-notes-section h4 button {
+    font-size: 0.8em;
+    padding: 3px 8px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    font-weight: bold;
+}
+.operation-notes-text {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    padding: 10px;
+    min-height: 60px;
+    font-size: 0.9em;
+    color: #495057;
+    white-space: pre-wrap;
+    border-radius: 3px;
+}
+
+/* Operation Details Footer/Buttons */
+#operations-right-panel > .panel-footer { /* Target direct child */
+    background-color: #f8f9fa; /* Lighter footer */
+    border-top: 1px solid #dee2e6;
+    text-align: center;
+    padding: 8px;
+    flex-shrink: 0;
+}
+#operations-right-panel > .panel-footer button {
+    padding: 10px 25px;
+    margin: 0 5px;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    min-width: 80px;
+    font-size: 1em;
+}
+#btn-op-start { background-color: #28a745; }
+#btn-op-pause { background-color: #ffc107; }
+#btn-op-finish { background-color: #007bff; }
+
+#operations-right-panel > .panel-footer button:disabled {
+    background-color: #adb5bd;
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+/* ====== END OF Operations View Specific CSS ====== */
+
+
+/* --- MODAL STYLES (Keep all from previous version) --- */
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.6); }
+.modal-content { background-color: #fefefe; margin: 10% auto; padding: 0; border: 1px solid #888; width: 90%; max-width: 500px; border-radius: 5px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); display: flex; flex-direction: column; }
+.modal-header { padding: 10px 15px; background-color: #343a40; color: white; font-weight: bold; border-bottom: 1px solid #495057; border-radius: 5px 5px 0 0; display: flex; justify-content: space-between; align-items: center; }
+.modal-header .modal-title { font-size: 1.1em; }
+.modal-header .modal-close { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; line-height: 1; }
+.modal-header .modal-close:hover, .modal-header .modal-close:focus { color: white; text-decoration: none; }
+.modal-header button { background: none; border: 1px solid #888; color: white; padding: 4px 10px; border-radius: 3px; cursor: pointer; font-size: 0.9em; margin-left: 10px; font-weight: bold; text-transform: uppercase;}
+.modal-header button.finish { border-color: #fff; }
+.modal-header button.cancel { border-color: #aaa; }
+.modal-body { padding: 20px; text-align: center; overflow-y: auto; flex-grow: 1; }
+.modal-body p { margin-bottom: 15px; font-size: 1em; text-align: center; }
+.modal-body #modal-message { font-weight: bold; font-size: 1.1em; margin-bottom: 10px;}
+.modal-actions { padding: 15px; text-align: center; border-top: 1px solid #eee; background-color: #f8f9fa; border-radius: 0 0 5px 5px;}
+.modal-actions button { padding: 10px 25px; margin: 5px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 1em; }
+#modal-btn-yes { background-color: #28a745; color: white; }
+#modal-btn-no { background-color: #dc3545; color: white; }
+/* Upload Attachment Modal Specifics */
+#upload-attachment-modal .modal-body { background-color: #e9ecef; text-align: center; padding: 15px;}
+#upload-attachment-modal .file-info { display: flex; justify-content: space-between; padding: 8px 10px; background-color: #fff; border-bottom: 1px solid #ddd; margin-bottom: 15px; font-size: 0.9em;}
+#upload-attachment-modal .file-info label { font-weight: bold; color: #007bff; }
+#upload-attachment-modal .file-info span { color: #555; }
+#attachment-preview-area { min-height: 150px; background-color: #fff; border: 1px dashed #ccc; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; position: relative; }
+#attachment-preview-area img { max-width: 95%; max-height: 160px; display: none; }
+#attachment-preview-area .camera-icon-button { font-size: 3em; color: #007bff; cursor: pointer; background: none; border: none; }
+#attachment-instructions { font-size: 0.8em; color: #666; text-align: left; margin-top: 10px; }
+#attachment-instructions p { text-align: left; font-weight: bold; margin-bottom: 5px;}
+#attachment-instructions ul { margin: 5px 0 0 15px; padding: 0; list-style-position: inside;}
+/* Select Image Source Modal Specifics */
+#image-source-modal .modal-content { max-width: 400px;}
+#image-source-modal .modal-header { justify-content: center;}
+#image-source-modal .modal-body button { display: block; width: 100%; padding: 12px; margin-bottom: 10px; font-size: 1em; background-color: #f8f9fa; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; text-align: center; }
+#image-source-modal .modal-body button:hover { background-color: #e2e6ea; }
+#image-source-modal .modal-body button:last-child { background-color: #6c757d; color: white; border-color: #6c757d; }
+#image-source-modal .modal-body button:last-child:hover { background-color: #5a6268; }
+/* Camera Modal Specifics */
+#camera-modal .modal-content { max-width: 600px; height: 80vh; }
+#camera-modal .modal-body { padding: 0; position: relative; background-color: black; display: flex; flex-direction: column;}
+#camera-viewfinder { width: 100%; flex-grow: 1; background-color: #222; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #555; }
+#camera-viewfinder img#photo-preview { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; display: none; }
+#camera-controls { padding: 10px 0; background-color: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; gap: 30px; flex-shrink: 0;}
+#camera-controls button { background-color: rgba(255, 255, 255, 0.9); border: 2px solid white; border-radius: 50%; width: 60px; height: 60px; cursor: pointer; font-size: 1.8em; display: flex; align-items: center; justify-content: center; padding: 0; line-height: 1; }
+#camera-controls button:active { background-color: rgba(200, 200, 200, 0.9); }
+#camera-controls button#capture-button { color: #333; }
+#camera-controls button#accept-button { display: none; color: #28a745; border-color: #28a745;}
+#camera-controls button#retake-button { display: none; color: #dc3545; border-color: #dc3545;}
+#camera-modal .modal-header .camera-cancel { position: static; background: none; border: none; color: #aaa; font-size: 1.5em; cursor: pointer; padding: 5px; margin-left: auto;}
+#camera-modal .modal-header .camera-cancel:hover { color: white; }
+/* Add Photo Modal Specifics */
+#add-photo-modal .modal-content { max-width: 400px; }
+#add-photo-modal .modal-header { justify-content: center;}
+/* KM Confirmation Modal Specifics */
+#km-confirm-modal .modal-body { padding-bottom: 0;}
+#km-confirm-modal .modal-body .form-grid { display: grid; grid-template-columns: auto 1fr; gap: 10px 15px; align-items: center; }
+#km-confirm-modal label { font-weight: bold; text-align: right; font-size: 0.9em; }
+#km-confirm-modal input[type="text"], #km-confirm-modal input[type="number"] { padding: 5px 8px; border: 1px solid #ccc; border-radius: 3px; background-color: #fff; width: 100%; box-sizing: border-box; font-size: 0.9em; }
+#km-confirm-modal input:read-only { background-color: #e9ecef; cursor: not-allowed; }
+#km-confirm-modal .info-text { grid-column: 1 / -1; font-size: 0.85em; color: #666; margin-top: 10px; text-align: center; }
+/* KM NumPad */
+#number-pad-container { background-color: #d1d5db; padding: 10px; margin: 15px -20px 0 -20px; border-radius: 0 0 5px 5px;}
+#number-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+#number-pad button { padding: 15px; font-size: 1.2em; background-color: #fff; border: 1px solid #b0b4ba; border-radius: 5px; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.1); }
+#number-pad button:active { background-color: #e5e7eb; }
+#number-pad .numpad-zero { grid-column: 2 / 3; }
+#number-pad .numpad-delete { background-color: #e5e7eb; font-size: 1.5em; }
+#number-pad .numpad-done { grid-column: 3 / 4; grid-row: 4 / 5; background-color: #6c757d; color: white; font-size: 1em; font-weight: bold; }
+
+
+/* Placeholder Icons */
+.icon-sort::before { content: '⇅'; }
+.icon-filter::before { content: '▼'; }
+.icon-search::before { content: '🔍'; }
+.icon-clip::before { content: '📎'; }
+.icon-camera::before { content: '📷'; }
+.icon-save::before { content: '💾'; }
+.icon-cancel::before { content: '❌'; }
+</style>
+</head>
+<body>
+    <div class="app-header">
+        <h1>Corrective Maintenance</h1>
+        <button class="sync-button" onclick="syncData()" title="Sync">🔄</button> <!-- Placeholder for sync icon -->
+    </div>
+
+    <!-- Tab Banner -->
+    <div class="tab-banner">
+        <div class="tab" onclick="openMainTab(event, 'crew')">CREW MANAGEMENT</div>
+        <div class="tab active" onclick="openMainTab(event, 'work')">WORK ORDERS</div>
+        <div class="tab" onclick="openMainTab(event, 'notifications')">NOTIFICATIONS</div>
+        <div class="tab" onclick="openMainTab(event, 'locations')">LOCATIONS</div>
+    </div>
+
+    <!-- Crew Management Content -->
+    <div id="crew" class="main-tab-content">
+         <div class="container">
+             <div class="left-panel" style="width: 100%; border-right: none;"> <!-- Crew uses full width -->
+                <div class="panel-header">
+                    <span><span id="crew-total">0</span> Total</span>
+                    <div class="search-bar" style="margin-left: 0;"> <!-- Search bar takes full width -->
+                        <input type="text" id="crew-search-text" placeholder="Search crew names" onkeyup="handleCrewSearch(event)">
+                        <i class="icon-search" onclick="searchCrew()">🔍</i>
+                    </div>
+                </div>
+                <div class="crew-list-container">
+                    <ul id="crew-list">
+                        <!-- Crew items populated by JS -->
+                    </ul>
+                </div>
+             </div>
+         </div>
+    </div>
+
+   <!-- Work Orders Content -->
+   <div id="work" class="main-tab-content active">
+        <div class="container"> <!-- Main WO Left/Right Panel Container -->
+            <div class="left-panel"> <!-- WO List Panel -->
+                <div class="panel-header">
+                    <span><span id="workorders-total">0</span> Total</span>
+                    <div class="panel-actions">
+                         <button class="btn-add-wo">ADD W/O</button>
+                        <i class="icon-sort" title="Sort">⇅</i>
+                        <i class="icon-filter" title="Filter">▼</i>
+                        <i class="icon-search" title="Search">🔍</i>
+                    </div>
+                </div>
+                <ul id="workorders-list">
+                    <!-- Work Order items populated by JS -->
+                </ul>
+            </div><!-- End Left Panel -->
+
+            <div id="work-orders-right-panel" class="right-panel"> <!-- WO Right Panel -->
+                <div id="work-order-main-content"> <!-- Wrapper for sub-tabs and content -->
+                    <div class="right-panel-header"> <!-- WO Header -->
+                        <span id="workorder-detail-header">Work Order -</span>
+                        <div class="header-actions">
+                            <i id="wo-attachment-icon" class="icon-clip" title="Attachment Added">📎</i>
+                            <button class="btn-edit-small">EDIT</button>
+                            <button class="btn-action-small">ACTION</button>
+                        </div>
+                    </div>
+                    <div class="sub-tab-bar"> <!-- WO Sub Tabs -->
+                        <div class="tab active" onclick="openSubTab(event, 'work-detail', 'work-order-main-content')">DETAILS</div>
+                        <div class="tab" onclick="openSubTab(event, 'work-address', 'work-order-main-content')">ADDRESS</div>
+                        <div class="tab" onclick="openSubTab(event, 'work-notes', 'work-order-main-content')">NOTES</div>
+                        <div class="tab" onclick="openSubTab(event, 'work-operations', 'work-order-main-content')">OPERATIONS</div>
+                        <div class="tab" onclick="openSubTab(event, 'work-components', 'work-order-main-content')">COMPONENTS</div>
+                        <div class="tab" onclick="openSubTab(event, 'work-attachments', 'work-order-main-content')">ATTACHMENTS</div>
+                        <div class="tab" onclick="openSubTab(event, 'work-location-tab', 'work-order-main-content')">LOCATION</div>
+                    </div>
+
+                    <!-- WO Sub-Tab Content Areas -->
+                    <div id="work-detail" class="sub-tab-content active">
+                        <div class="details-content-area"> <!-- Contains padding -->
+                            <h3>Work Order Details</h3>
+                            <div class="notification-details"> <!-- Grid -->
+                                <label>Description:</label> <div id="wo-desc"></div>
+                                <label>Priority:</label> <div id="wo-priority"></div>
+                                <label>Planning Plant:</label> <div id="wo-plan-plant"></div>
+                                <label>Activity Type:</label> <div id="wo-activity-type"></div>
+                                <label>Work Center:</label> <div id="wo-work-center"></div>
+                                <label>Equipment:</label> <div id="wo-equipment"></div>
+                                <label>Type:</label> <div id="wo-type"></div>
+                                <label>Planner Group:</label> <div id="wo-planner-group"></div>
+                                <label>FuncLoc:</label> <div id="wo-funcloc"></div>
+                                <label>Start Date:</label> <div id="wo-start-date"></div>
+                                <label>Finish Date:</label> <div id="wo-finish-date"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="work-address" class="sub-tab-content">
+                         <div class="details-content-area"> <!-- Contains padding -->
+                            <h3>Address Details</h3>
+                            <div class="notification-details"> <!-- Grid -->
+                                <label>House No</label> <div id="wo-addr-house"></div>
+                                <label>Street</label> <div id="wo-addr-street"></div>
+                                <label>City</label> <div id="wo-addr-city"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="work-notes" class="sub-tab-content">
+                         <div class="details-content-area"> <!-- Contains padding -->
+                            <h3>Notes</h3>
+                            <div id="wo-notes-content" style="white-space: pre-wrap;">
+                                <!-- Notes content will be loaded here -->
+                                <p>Placeholder notes text...</p>
+                            </div>
+                         </div>
+                    </div>
+
+                    <!-- Operations Sub-Tab Content -->
+                    <div id="work-operations" class="sub-tab-content">
+                        <!-- The details-content-area for Ops needs no padding -->
+                        <div class="details-content-area" style="padding: 0; overflow: hidden;">
+                            <!-- NESTED Operations Layout goes INSIDE here -->
+                            <div class="container"> <!-- Nested container -->
+                                <div id="operations-left-panel"> <!-- Ops List Panel -->
+                                    <div class="panel-header">
+                                        <span><span id="operations-total">0</span> Total</span>
+                                        <div class="panel-actions">
+                                            <button>ADD</button>
+                                        </div>
+                                    </div>
+                                    <ul id="operations-list">
+                                        <!-- Operation items populated by JS -->
+                                    </ul>
+                                </div><!-- End Ops Left Panel -->
+
+                                <div id="operations-right-panel"> <!-- Ops Detail Panel -->
+                                    <div class="panel-header"> <!-- Ops Detail Header -->
+                                        <span id="operation-detail-header">Operation - </span>
+                                        <div class="header-actions">
+                                            <button class="btn-edit-small">EDIT</button>
+                                            <button class="btn-action-small">ACTION</button>
+                                        </div>
+                                    </div>
+                                    <!-- Ops Detail Content uses its own padding wrapper -->
+                                    <div id="operation-details-content" class="details-content-area">
+                                        <div class="notification-details">
+                                            <label>Description:</label> <div id="op-desc"></div>
+                                            <label>Work Center Plant:</label> <div id="op-wc-plant"></div>
+                                            <label>Work Center:</label> <div id="op-work-center"></div>
+                                            <label>Sort Key:</label> <div id="op-sort-key"></div>
+                                            <label>Control Key:</label> <div id="op-control-key"></div>
+                                            <label>Duration Unit:</label> <div id="op-duration-unit"></div>
+                                            <label>Status:</label> <div id="op-status"></div>
+                                            <label>Equipment:</label> <div id="op-equipment"></div>
+                                            <label>FuncLoc:</label> <div id="op-funcloc"></div>
+                                            <label>Number of Capacities:</label> <div id="op-num-cap"></div>
+                                            <label>Notification:</label> <div id="op-notification"></div>
+                                            <label>Activity Type:</label> <div id="op-activity-type"></div>
+                                            <label>Planned Duration\Distance:</label> <div id="op-planned-dur"></div>
+                                        </div>
+                                         <div class="operation-notes-section">
+                                            <h4>Operation Notes <button>EDIT</button></h4>
+                                            <div id="op-notes-text" class="operation-notes-text"></div>
+                                        </div>
+                                    </div><!-- End Ops Detail Content -->
+                                    <div class="panel-footer"> <!-- Ops Detail Footer/Buttons -->
+                                        <button id="btn-op-start" onclick="startOperation()">START</button>
+                                        <button id="btn-op-pause" onclick="pauseOperation()">PAUSE</button>
+                                        <button id="btn-op-finish" onclick="finishOperation()">FINISH</button>
+                                    </div><!-- End Ops Detail Footer -->
+                                </div><!-- End Ops Right Panel -->
+                            </div><!-- End Nested Ops container -->
+                        </div><!-- End details-content-area for Ops -->
+                    </div><!-- End Operations Sub-Tab Content -->
+
+                    <div id="work-components" class="sub-tab-content">
+                         <div class="details-content-area"> <!-- Contains padding -->
+                             <h3>Components</h3>
+                             <p>0 Components</p> <!-- Placeholder -->
+                         </div>
+                    </div>
+                    <div id="work-attachments" class="sub-tab-content">
+                        <div class="details-content-area"> <!-- Contains padding -->
+                             <h3>Attachments</h3>
+                             <p>0 Total</p> <!-- Placeholder -->
+                        </div>
+                    </div>
+                     <div id="work-location-tab" class="sub-tab-content">
+                        <div class="details-content-area"> <!-- Contains padding -->
+                             <h3>Location</h3>
+                             <p>Map or location details would go here.</p> <!-- Placeholder -->
+                        </div>
+                     </div>
+
+                </div> <!-- End work-order-main-content -->
+
+                 <!-- Footer for overall WO Actions -->
+                 <div class="panel-footer" id="work-order-footer">
+                      <button id="btn-wo-start" disabled>START</button>
+                      <button id="btn-wo-pause" disabled>PAUSE</button>
+                      <button id="btn-wo-finish" disabled>FINISH</button>
+                  </div>
+
+            </div> <!-- End work-orders-right-panel -->
+        </div> <!-- End Main WO container -->
+    </div> <!-- End work main-tab-content -->
+
+     <!-- Notifications Content -->
+     <div id="notifications" class="main-tab-content">
+        <div class="container">
+            <div class="left-panel">
+                <div class="panel-header">
+                    <span><span id="notifications-total">0</span> Total</span>
+                    <div class="panel-actions">
+                        <i class="icon-sort" title="Sort">⇅</i>
+                        <i class="icon-filter" title="Filter">▼</i>
+                        <i class="icon-search" title="Search">🔍</i>
+                    </div>
+                </div>
+                <ul id="notifications-list"></ul>
+            </div>
+
+            <div id="notifications-right-panel" class="right-panel">
+                 <div id="notification-main-content"> <!-- Wrapper needed -->
+                    <div class="right-panel-header">
+                        <span id="notification-detail-header">Notification - NEW</span>
+                        <div class="header-actions">
+                            <button class="btn-edit-small">EDIT</button>
+                            <button class="btn-action-small">ACTION</button>
+                        </div>
+                    </div>
+                    <div class="sub-tab-bar">
+                        <div class="tab active" onclick="openSubTab(event, 'notif-detail', 'notification-main-content')">DETAIL</div>
+                        <div class="tab" onclick="openSubTab(event, 'notif-address', 'notification-main-content')">ADDRESS</div>
+                        <div class="tab" onclick="openSubTab(event, 'notif-notes', 'notification-main-content')">NOTES</div>
+                        <div class="tab" onclick="openSubTab(event, 'notif-items', 'notification-main-content')">ITEMS</div>
+                    </div>
+
+                    <div id="notif-detail" class="sub-tab-content active">
+                        <div class="details-content-area"> <!-- Use padding wrapper -->
+                            <h3>Notification Details</h3>
+                            <div class="notification-details">
+                                <label>Maint. Plant:</label> <div id="detail-maint-plant"></div>
+                                <label>FuncLoc:</label> <div id="detail-funcloc"></div>
+                                <label>Complaint Code:</label> <div id="detail-complaint-code"></div>
+                                <label>Equipment:</label> <div id="detail-equipment"></div>
+                                <label>Malfunction Start:</label> <div id="detail-malf-start"></div>
+                                <label>Malfunction End:</label> <div id="detail-malf-end"></div>
+                                <label>Required Start:</label> <div id="detail-req-start"></div>
+                                <label>Required End:</label> <div id="detail-req-end"></div>
+                                <label>Description:</label> <div id="detail-desc"></div>
+                                <label>Priority:</label> <div id="detail-priority"></div>
+                                <label>Type:</label> <div id="detail-type"></div>
+                                <label>Breakdown:</label> <div><input type="checkbox" checked disabled></div>
+                                <label>Work Center:</label> <div id="detail-work-center"></div>
+                                <label>Planner Group:</label> <div id="detail-planner-group"></div>
+                            </div>
+                            <div class="work-order-details-section">
+                                <h3>Work Order Details</h3>
+                                <div class="notification-details">
+                                    <label>Work Order:</label> <div id="detail-wo-order"></div>
+                                    <label>Status:</label> <div id="detail-wo-status"></div>
+                                    <label>Type:</label> <div id="detail-wo-type"></div>
+                                    <label>Priority:</label> <div id="detail-wo-priority-sub"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="notif-address" class="sub-tab-content">
+                        <div class="details-content-area">Content for Address tab</div>
+                    </div>
+                    <div id="notif-notes" class="sub-tab-content">
+                        <div class="details-content-area">Content for Notes tab</div>
+                    </div>
+                    <div id="notif-items" class="sub-tab-content">
+                        <div class="details-content-area">Content for Items tab</div>
+                    </div>
+
+                    <div class="panel-footer">
+                        <button id="btn-notification-start">START</button>
+                        <button id="btn-notification-finish" disabled>FINISH</button>
+                    </div>
+                </div><!-- end notification-main-content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Locations - Add Content here -->
+    <div id="locations" class="main-tab-content">
+        <div class="container" style="padding: 15px; background: white;">Content for Locations tab</div>
+    </div>
+
+    <!-- --- Modals --- -->
+    <!-- Confirmation Modal (Generic) -->
+     <div id="confirmation-modal" class="modal">
+        <div class="modal-content">
+             <div class="modal-header"><span id="modal-title" class="modal-title">Please Confirm</span><span class="modal-close" onclick="hideModal('confirmation-modal')">×</span></div>
+             <div class="modal-body">
+                <p id="modal-message"></p>
+                <p id="modal-question"></p>
+            </div>
+             <div class="modal-actions">
+                <button id="modal-btn-yes">Yes</button>
+                <button id="modal-btn-no" onclick="hideModal('confirmation-modal')">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Attachment Modal -->
+    <div id="upload-attachment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title">Upload Attachment</span>
+                <div>
+                    <button class="finish" id="upload-finish-button">FINISH</button>
+                    <button class="cancel" onclick="hideModal('upload-attachment-modal')">CANCEL</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="file-info">
+                    <label>File Name</label>
+                    <span id="attachment-filename">WO20140543OP0010T...</span>
+                </div>
+                 <div id="attachment-preview-area">
+                    <img id="attachment-preview-image" src="#" alt="Preview">
+                     <button class="camera-icon-button" id="attachment-camera-button">📷</button>
+                 </div>
+                 <div id="attachment-instructions">
+                    <p>Photo Requirements:</p>
+                     <ul>
+                         <li>If equipment was replaced take a photo of the name plate and serial number.</li>
+                         <li>Take a photo of the equipment from a distance.</li>
+                         <li>If equipment was repaired a photo of the repairs and changes.</li>
+                         <li>A photo of the equipment number or Functional location.</li>
+                         <li>(Up to 5 photos can be taken)</li>
+                     </ul>
+                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Select Image Source Modal -->
+    <div id="image-source-modal" class="modal">
+         <div class="modal-content">
+            <div class="modal-header"><span class="modal-title">Select Image Source</span> <span class="modal-close" onclick="hideModal('image-source-modal')">×</span></div>
+            <div class="modal-body">
+                <button id="choose-existing-photo">Choose Existing Photo</button>
+                <button id="take-photo">Take Photo</button>
+                <button onclick="hideModal('image-source-modal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera Modal (Simulation) -->
+     <div id="camera-modal" class="modal">
+         <div class="modal-content">
+             <div class="modal-header">
+                 <span class="modal-title">Take Picture</span>
+                 <button class="camera-cancel" onclick="hideModal('camera-modal');">❌</button>
+             </div>
+             <div class="modal-body">
+                <div id="camera-viewfinder">
+                    <img id="photo-preview" src="placeholder-switchgear.jpg" alt="Photo Preview"/> <!-- Add a placeholder image -->
+                    <span>Camera Simulation Area</span>
+                </div>
+                <div id="camera-controls">
+                    <button id="capture-button" title="Capture">⚪</button>
+                    <button id="accept-button" title="Accept">✔️</button>
+                    <button id="retake-button" title="Retake">🔄</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Another Photo Modal -->
+     <div id="add-photo-modal" class="modal">
+        <div class="modal-content">
+             <div class="modal-header"><span class="modal-title">Add Photo</span></div>
+             <div class="modal-body">
+                <p>Would you like to capture another Photo?</p>
+            </div>
+             <div class="modal-actions">
+                <button id="add-photo-yes">Yes</button>
+                <button id="add-photo-no">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vehicle Kilometer Confirmation -->
+    <div id="km-confirm-modal" class="modal">
+        <div class="modal-content">
+             <div class="modal-header">
+                <span class="modal-title">Vehicle Kilometer Confirmation</span>
+                 <div>
+                    <button class="finish" id="km-finish-button">FINISH</button>
+                    <button class="cancel" onclick="hideModal('km-confirm-modal')">CANCEL</button>
+                </div>
+             </div>
+             <div class="modal-body">
+                 <div class="form-grid">
+                     <label for="km-activity-type">Activity Type:</label>
+                     <input type="text" id="km-activity-type" value="60BHXM" readonly>
+
+                     <label for="km-unit">Unit:</label>
+                     <input type="text" id="km-unit" value="ZKM" readonly>
+
+                     <label for="km-work-order">Work Order:</label>
+                     <input type="text" id="km-work-order" readonly>
+
+                     <label for="km-operation">Operation:</label>
+                     <input type="text" id="km-operation" readonly>
+
+                     <label for="km-travelled">Kilometers Travelled:</label>
+                     <input type="number" id="km-travelled" value="0" inputmode="numeric"> <!-- Use number input -->
+                 </div>
+                  <p class="info-text">Add the return distance that was travelled.<br>For the sake of ease round it up to the nearest km.</p>
+                 <!-- Optional Simple Number Pad -->
+                 <div id="number-pad-container">
+                     <div id="number-pad">
+                         <button onclick="appendNumber('1')">1</button>
+                         <button onclick="appendNumber('2')">2</button>
+                         <button onclick="appendNumber('3')">3</button>
+                         <button onclick="appendNumber('4')">4</button>
+                         <button onclick="appendNumber('5')">5</button>
+                         <button onclick="appendNumber('6')">6</button>
+                         <button onclick="appendNumber('7')">7</button>
+                         <button onclick="appendNumber('8')">8</button>
+                         <button onclick="appendNumber('9')">9</button>
+                         <button class="numpad-delete" onclick="deleteNumber()">⌫</button>
+                         <button class="numpad-zero" onclick="appendNumber('0')">0</button>
+                         <button class="numpad-done" onclick="/* Optional: close numpad */">Done</button>
+                     </div>
+                 </div>
+             </div>
+        </div>
+    </div>
+
+
+    <script>
+        // --- Mock Data ---
+        let notificationsData = [
+             { id: '151137663', title: 'Depot training test SL', subTitle: 'M1', itemType: 'M1 - Malfunction rep', statusText: '3 - DIL - Do It Later', date: '23/04/2025 7:31 am', appStatus: 'NEW', maintPlant: 'West Public Lighting (Example)', funcLoc: 'EDMCE1 - Bloemhof (Example)', complaintCode: 'CMPL020 0100 (Example)', equipment: '(Example Equip)', malfStart: '23/04/2025 7:31 am', malfEnd: '', reqStart: '23/04/2025 7:31 am', reqEnd: '24/04/2025 7:31 am', woOrder: 'WO123', woStatus: 'Pending', woType: 'PM01', woPriority: 'High', description: 'Depot training test SL details', priorityVal: '2 - DIS', workCenterVal: 'EMCE1K02 Test', plannerGroupVal: 'E16 Test'},
+             { id: 'LOCAL_2', title: 'All streetlights out', subTitle: 'M1', itemType: 'M1 - Malfunction rep', statusText: '3 - DIL - Do It Later', date: '09/04/2025 2:43 pm', appStatus: 'NEW', maintPlant: 'West Public Lighting', funcLoc: 'Local 2 Area', complaintCode: 'SL-OUTAGE', equipment: 'Streetlight Pole 12', malfStart: '09/04/2025 2:43 pm', malfEnd: '', reqStart: '09/04/2025 2:43 pm', reqEnd: '10/04/2025 2:43 pm', woOrder: 'WO124', woStatus: 'Open', woType: 'CM02', woPriority: 'Medium', description: 'All streetlights out in specified area', priorityVal: '3 - DIL', workCenterVal: 'EMCE1K01', plannerGroupVal: 'E15'},
+             { id: '151108910', title: 'Replace Syation/T5A transformer', subTitle: 'MC', itemType: 'MC - Maintenance Call', statusText: 'STARTED', date: '10/11/2024 10:16 pm', appStatus: 'STARTED', maintPlant: '6000 - Electricity', funcLoc: 'Station/Nqabeni MV O/H Node 05 T5A TX', complaintCode: 'TRANS-FAIL', equipment: 'Transformer T5A', malfStart: '', malfEnd: '', reqStart: '10/11/2024 10:16 pm', reqEnd: '', woOrder: 'WO125', woStatus: 'In Progress', woType: 'PM03', woPriority: 'Critical', description: 'Replace faulty T5A transformer', priorityVal: '1 - URGENT', workCenterVal: 'HV CREW 1', plannerGroupVal: 'E20'}
+        ];
+        let selectedNotification = null;
+
+        let crewData = [
+            { name: 'Thembekile Booi', status: 'In' },
+            { name: 'Piet Prins', status: 'Out' },
+            { name: 'Kholekile Duze', status: 'Out' },
+            { name: 'Lungile Peter', status: 'Out' },
+            { name: 'Makwedinana Mveni', status: 'Out' },
+            { name: 'Niezaar Mentor', status: 'Out' },
+            { name: 'Nomthandazo Moyake', status: 'Out'},
+            { name: 'Cornel February', status: 'In' },
+             { name: 'Sarvan Naidoo', status: 'Out' },
+             { name: 'Shaik Mukuddem', status: 'Out' },
+             { name: 'Sandisiwe Buka', status: 'Out' },
+             { name: 'Ronald Frederick Mitchell', status: 'Out' },
+             { name: 'Richard Paulse', status: 'Out' },
+             { name: 'Ricardo Kleinbooi', status: 'Out' },
+             { name: 'Randall Peres', status: 'Out' },
+             { name: 'Phelo Ntso', status: 'Out' }
+        ];
+
+         let workOrdersData = [
+             {
+                 id: '20570383', title: 'Street Lights - All Lights Out', type: 'PM01', priority: 'DIS - Do It Soon', dueDate: '17/04/2025', status: 'Received', hasAttachment: false,
+                 details: { description: 'Street Lights - All Lights Out', priority: 'DIS - Do It Soon', planningPlant: '6000 - Electricity', activityType: '020 - Component Replac...', workCenter: 'EMCE1K02 - MV SKILLED 02 BLMHHF ELEC', equipment: '', type: 'PM01 - Corrective maintenance', plannerGroup: 'E16', funcLoc: 'EDMCE1 - Bloemhof', startDate: '16/04/2025', finishDate: '' },
+                 address: { house: '84', street: 'JESSICA ROAD', city: 'VALHALLA PARK' },
+                 notes: `Street Lights - All Lights Out \nCreated from Mobile for Operation Work Center EMCE1K02 ON 04/16/2025 10:00:00 \nMobile status set to RECEIVED by user ADMIN`,
+                 operations: [] // Add operations if needed for this WO
+             },
+             {
+                 id: '20570406', title: 'Street Lights - All Lights Out /M1', type: 'PM01', priority: 'DIS - Do It Soon', dueDate: '16/05/2025', status: 'Received', hasAttachment: false,
+                 details: { description: 'Street Lights - All Lights Out /M1', priority: 'DIS - Do It Soon', planningPlant: '6000 - Electricity', activityType: '020 - Component Replac...', workCenter: 'EMCE1K02 - MV SKILLED 02 BLMHHF ELEC', equipment: '', type: 'PM01 - Corrective maintenance', plannerGroup: 'E16', funcLoc: 'EDMCE1 - Bloemhof', startDate: '15/05/2025', finishDate: '' },
+                 address: { house: '84', street: 'JESSICA ROAD', city: 'VALHALLA PARK' },
+                 notes: `Street Lights - All Lights Out /M1 \nCreated from Mobile for Operation Work Center EMCE1K02 ON 04/23/2025 13:43:13 \nMobile status set to RECEIVED by user CFOURIE2 on 2025-04-23 13:43:17`,
+                 operations: [] // Add operations if needed for this WO
+             },
+             {
+                 id: '20140543', title: 'Minisub xyz damaged by vehicle', type: 'PM01', priority: '2-High', dueDate: '24/11/2016', status: 'Received', hasAttachment: false,
+                 details: { description: 'Minisub xyz damaged by vehicle', priority: '2-High', planningPlant: '6000 - Electricity', activityType: '010 - Replacement (of equipme...', workCenter: 'EMCE1S02 - MV INSPECTION PREV MAINT 02 BLMHHF ELEC', equipment: 'Specific Minisub ID', type: 'PM01 - Corrective maintenance', plannerGroup: 'E16', funcLoc: 'EDMCE101/M100 - Goedemoed/L/Ridge S1 MiniSu', startDate: '24/11/2016', finishDate: '' },
+                 address: { house: '', street: 'DAMAGED MINISUB STREET', city: 'GOODWOOD' },
+                 notes: `Minisub damaged note placeholder.`,
+                 operations: [
+                     { id: '0010', description: 'Minisub xyz damaged by vehicle edit', workCenter: 'EMCE1S02', startTime: '', finishTime: '', status: 'Received', // Initial state
+                       details: { description: 'Minisub xyz damaged by vehicle edit', workCenter: 'EMCE1S02 - MV INSPECTION PRE...', workCenterPlant: '6000', sortKey: '0010', controlKey: 'PM01 - Plant maintenance - internal', durationUnit: 'H', status: 'Received', equipment: '', funcLoc: '', numCap: 1, notification: '', activityType: '', plannedDur: '', notes: 'Minisub xyz damaged by vehicle edit\nCreated from Mobile by Booi, Thembekile ON 11/24/2016 09:22:17' } ,
+                       attachmentAdded: false, requiresKmConfirm: false
+                     },
+                     { id: '0020', description: 'Drive to site', workCenter: 'EMCE1S02', startTime: '', finishTime: '', status: 'Received', // Initial state
+                       details: { description: 'Drive to site', workCenter: 'EMCE1S02 - MV INSPECTION PRE...', workCenterPlant: '6000', sortKey: '0020', controlKey: 'ZPM2 - PM - Fleet/PRT (Costing/No Schedu', durationUnit: 'H', status: 'Received', equipment: '', funcLoc: 'EDMCE101/M100 - Goedemoed/L/Ridge S1 MiniSu', numCap: 1, notification: '', activityType: '60BHXM', plannedDur: '12', notes: 'Drive to site\nCreated from Mobile...' },
+                       kilometers: 0, attachmentAdded: false, requiresKmConfirm: true
+                     }
+                 ]
+             },
+             { id: '20140544', title: 'No power in area Minisub down', type: 'PM01', priority: '2-High', dueDate: '24/11/2016', status: 'Received', hasAttachment: false, details: {description: 'No power in area Minisub down Details'}, address: {}, operations: [], notes: 'Note for 20140544' },
+             { id: '5000120', title: 'Test PM01 step 8', type: 'PM01', priority: '2-High', dueDate: '17/11/2016', status: 'Received', hasAttachment: false, details: {description: 'Test PM01 step 8 Details'}, address: {}, operations: [], notes: 'Note for 5000120' },
+             { id: '5000141', title: 'Paint Mini C3 Test', type: 'PM01', priority: '3-Medium', dueDate: '24/11/2016', status: 'Received', hasAttachment: false, details: {description: 'Paint Mini C3 Test Details'}, address: {}, operations: [], notes: 'Note for 5000141' },
+         ];
+        let selectedWorkOrder = null;
+        let selectedOperation = null;
+
+        // --- Utility Functions ---
+        function showModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.style.display = 'block';
+        }
+        function hideModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.style.display = 'none';
+            if (modalId === 'camera-modal') resetCameraModal();
+            if (modalId === 'upload-attachment-modal') resetUploadModal();
+        }
+
+
+        // --- Tab Management ---
+        function openMainTab(evt, tabName) {
+             let i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("main-tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.querySelectorAll(".tab-banner .tab");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            const tabEl = document.getElementById(tabName);
+            if (tabEl) tabEl.classList.add("active");
+            evt.currentTarget.classList.add("active");
+
+            if (tabName === 'notifications') {
+                renderNotificationsList();
+                if (notificationsData.length > 0 && !selectedNotification) {
+                   selectNotification(notificationsData[0].id);
+                } else if (selectedNotification) {
+                    selectNotification(selectedNotification.id);
+                }
+            } else if (tabName === 'crew') {
+                renderCrewList();
+            } else if (tabName === 'work') {
+                 renderWorkOrdersList();
+                 if (workOrdersData.length > 0 && !selectedWorkOrder) {
+                    selectWorkOrder(workOrdersData[0].id);
+                 } else if (selectedWorkOrder) {
+                     selectWorkOrder(selectedWorkOrder.id);
+                 }
+                 // Activate DETAILS subtab by default when switching to WORK ORDERS
+                  const woMainContent = document.getElementById('work-order-main-content');
+                  const detailTabLink = woMainContent?.querySelector('.sub-tab-bar .tab[onclick*="work-detail"]');
+                  if(detailTabLink) {
+                     openSubTab({currentTarget: detailTabLink}, 'work-detail', 'work-order-main-content');
+                  }
+            }
+        }
+
+        function openSubTab(event, tabId, parentContainerId) {
+            const parentElement = document.getElementById(parentContainerId);
+            if (!parentElement) return;
+            let subTabContents = parentElement.querySelectorAll(':scope > .sub-tab-content');
+            subTabContents.forEach(content => content.classList.remove('active'));
+            let subTabs = parentElement.querySelectorAll(':scope > .sub-tab-bar .tab');
+            subTabs.forEach(tab => tab.classList.remove('active'));
+            const activeSubTabContent = parentElement.querySelector(':scope > #' + tabId);
+            if (activeSubTabContent) activeSubTabContent.classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // --- Notifications Logic ---
+        function renderNotificationsList() {
+             const listElement = document.getElementById('notifications-list');
+             const totalEl = document.getElementById('notifications-total');
+             if (!listElement || !totalEl) return;
+             listElement.innerHTML = '';
+             totalEl.textContent = notificationsData.length;
+             notificationsData.forEach(notif => { /* ... rendering code ... */
+                  const listItem = document.createElement('li');
+                  listItem.classList.add('notification-item');
+                  listItem.dataset.id = notif.id;
+                  listItem.onclick = () => selectNotification(notif.id);
+                  let iconClass = 'icon-play'; let iconContent = '▶';
+                  if (notif.appStatus === 'NOCO') { iconClass = 'icon-check'; iconContent = '✅';}
+                  else if (notif.appStatus === 'STARTED') { iconClass = 'icon-pause'; iconContent = '❚❚';}
+                  listItem.innerHTML = `
+                      <div class="item-icon"><i class="${iconClass}">${iconContent}</i></div>
+                      <div class="item-content">
+                          <div class="item-title">${notif.title}</div>
+                          <div class="item-info">
+                              <span>${notif.id}</span> ${notif.subTitle ? `| <span>${notif.subTitle}</span>` : ''}
+                          </div>
+                          <div class="item-status">${notif.statusText || notif.appStatus}</div>
+                          <div class="item-date">${notif.date}</div>
+                      </div>`;
+                  if (selectedNotification && selectedNotification.id === notif.id) {
+                      listItem.classList.add('selected');
+                  }
+                  listElement.appendChild(listItem);
+              });
+        }
+        function selectNotification(notificationId) {
+             selectedNotification = notificationsData.find(n => n.id === notificationId);
+             if (!selectedNotification) return;
+             const mainContent = document.getElementById('notification-main-content');
+             if(!mainContent) return;
+             mainContent.querySelector('#notification-detail-header').textContent = `Notification ${selectedNotification.id} - ${selectedNotification.appStatus}`;
+             const detailFields = { /* ... field mapping ... */
+                'detail-maint-plant': selectedNotification.maintPlant, 'detail-funcloc': selectedNotification.funcLoc, 'detail-complaint-code': selectedNotification.complaintCode,
+                'detail-equipment': selectedNotification.equipment, 'detail-malf-start': selectedNotification.malfStart, 'detail-malf-end': selectedNotification.malfEnd,
+                'detail-req-start': selectedNotification.reqStart, 'detail-req-end': selectedNotification.reqEnd, 'detail-desc': selectedNotification.description,
+                'detail-priority': selectedNotification.priorityVal, 'detail-type': selectedNotification.itemType, 'detail-work-center': selectedNotification.workCenterVal,
+                'detail-planner-group': selectedNotification.plannerGroupVal, 'detail-wo-order': selectedNotification.woOrder, 'detail-wo-status': selectedNotification.woStatus,
+                'detail-wo-type': selectedNotification.woType, 'detail-wo-priority-sub': selectedNotification.woPriority
+             };
+             for (const id in detailFields) { const el = mainContent.querySelector(`#${id}`); if (el) el.textContent = detailFields[id] || ''; }
+             const startBtn = mainContent.querySelector('#btn-notification-start');
+             const finishBtn = mainContent.querySelector('#btn-notification-finish');
+             if(startBtn && finishBtn) { startBtn.disabled = !(selectedNotification.appStatus === 'NEW'); finishBtn.disabled = !(selectedNotification.appStatus === 'STARTED'); }
+             renderNotificationsList();
+        }
+        // --- Notification Button Listeners ---
+         document.addEventListener('DOMContentLoaded', () => {
+             const notifPanel = document.getElementById('notification-main-content');
+             if (!notifPanel) return;
+             const btnNotifStart = notifPanel.querySelector('#btn-notification-start');
+             const btnNotifFinish = notifPanel.querySelector('#btn-notification-finish');
+             if(btnNotifStart) btnNotifStart.onclick = function() { /* ... start logic ... */
+                  if (selectedNotification && selectedNotification.appStatus === 'NEW') {
+                     selectedNotification.appStatus = 'STARTED'; selectedNotification.statusText = 'STARTED';
+                     selectNotification(selectedNotification.id);
+                 }
+             };
+             if(btnNotifFinish) btnNotifFinish.onclick = function() { /* ... finish logic ... */
+                  if (selectedNotification && selectedNotification.appStatus === 'STARTED') {
+                     showModal('confirmation-modal');
+                     document.getElementById('modal-title').textContent = "Please Confirm";
+                     document.getElementById('modal-question').textContent = "Complete this Notification?";
+                     document.getElementById('modal-btn-yes').onclick = function() {
+                         selectedNotification.appStatus = 'NOCO'; selectedNotification.statusText = 'COMPLETED';
+                         hideModal('confirmation-modal'); selectNotification(selectedNotification.id);
+                     };
+                     document.getElementById('modal-btn-no').onclick = function() { hideModal('confirmation-modal'); };
+                 }
+             };
+         });
+
+        // --- Crew Management Logic ---
+        function renderCrewList() { /* ... Keep existing ... */
+             const listElement = document.getElementById('crew-list');
+             const totalElement = document.getElementById('crew-total');
+              if (!listElement || !totalElement) return;
+             listElement.innerHTML = ''; totalElement.textContent = crewData.length;
+             crewData.sort((a, b) => { if (a.status === 'In' && b.status === 'Out') return -1; if (a.status === 'Out' && b.status === 'In') return 1; return a.name.localeCompare(b.name); });
+             crewData.forEach(crewMember => {
+                 const listItem = document.createElement('li'); listItem.classList.add('crew-item'); listItem.dataset.name = crewMember.name;
+                 listItem.innerHTML = `<span>${crewMember.name}</span> <span class="crew-status" data-status="${crewMember.status}">${crewMember.status}</span>`;
+                 listItem.querySelector('.crew-status').onclick = (e) => { e.stopPropagation(); toggleCrewStatus(crewMember.name); };
+                 listElement.appendChild(listItem);
+             });
+        }
+        function toggleCrewStatus(crewName) { /* ... Keep existing ... */
+             const crewMember = crewData.find(c => c.name === crewName);
+            if (crewMember) { crewMember.status = crewMember.status === 'In' ? 'Out' : 'In'; renderCrewList(); }
+        }
+        function handleCrewSearch(event) {
+            if (event.key === 'Enter') {
+                searchCrew();
+            }
+        }
+
+        function searchCrew() {
+            const searchText = document.getElementById('crew-search-text').value.toLowerCase();
+            renderCrewList(searchText);
+        }
+
+        function renderCrewList(searchText = '') {
+            const listElement = document.getElementById('crew-list');
+            const totalElement = document.getElementById('crew-total');
+            if (!listElement || !totalElement) return;
+            
+            listElement.innerHTML = '';
+            
+            // Filter crew based on search text
+            const filteredCrew = searchText 
+                ? crewData.filter(member => member.name.toLowerCase().includes(searchText))
+                : [...crewData];
+                
+            totalElement.textContent = filteredCrew.length;
+            
+            filteredCrew.sort((a, b) => { 
+                if (a.status === 'In' && b.status === 'Out') return -1; 
+                if (a.status === 'Out' && b.status === 'In') return 1; 
+                return a.name.localeCompare(b.name); 
+            });
+            
+            filteredCrew.forEach(crewMember => {
+                const listItem = document.createElement('li'); 
+                listItem.classList.add('crew-item'); 
+                listItem.dataset.name = crewMember.name;
+                listItem.innerHTML = `<span>${crewMember.name}</span> <span class="crew-status" data-status="${crewMember.status}">${crewMember.status}</span>`;
+                listItem.querySelector('.crew-status').onclick = (e) => { e.stopPropagation(); toggleCrewStatus(crewMember.name); };
+                listElement.appendChild(listItem);
+            });
+        }
+
+        // --- Sync Logic ---
+        function syncData() { /* ... Keep existing ... */
+            showModal('confirmation-modal');
+             document.getElementById('modal-title').textContent = "Sync";
+             document.getElementById('modal-question').textContent = "Sync data with server?";
+             document.getElementById('modal-btn-yes').onclick = function() { alert("Syncing data..."); console.log("Sync started"); hideModal('confirmation-modal'); }
+             document.getElementById('modal-btn-no').onclick = function() { hideModal('confirmation-modal'); };
+         }
+
+        // --- Work Order Logic ---
+        function renderWorkOrdersList() { /* ... Keep existing ... */
+            const listElement = document.getElementById('workorders-list');
+             const totalEl = document.getElementById('workorders-total');
+              if (!listElement || !totalEl) return;
+             listElement.innerHTML = ''; totalEl.textContent = workOrdersData.length;
+             workOrdersData.forEach(wo => { /* ... rendering code ... */
+                  const listItem = document.createElement('li'); listItem.classList.add('workorder-item'); listItem.dataset.id = wo.id; listItem.onclick = () => selectWorkOrder(wo.id);
+                  let iconClass = 'icon-wo-pending'; let iconContent = '...';
+                  if (wo.status === 'Completed') { iconClass = 'icon-wo-check'; iconContent = '✅'; }
+                  else if (wo.status === 'Received') { iconClass = 'icon-wo-received'; iconContent = '⬇️'; }
+                  else if (wo.status === 'Hold') { iconClass = 'icon-wo-hold'; iconContent = '❚❚'; }
+                  listItem.innerHTML = `
+                      <div class="item-icon"><i class="${iconClass}">${iconContent}</i></div>
+                      <div class="item-content">
+                          <div class="item-title">${wo.title}</div>
+                          <div class="item-info"><span>Order: ${wo.id}</span> | <span>Type: ${wo.type}</span></div>
+                          <div class="item-status"><span>Priority: ${wo.priority}</span></div>
+                          <div class="item-date">Due: ${wo.dueDate}</div>
+                      </div>`;
+                  if (selectedWorkOrder && selectedWorkOrder.id === wo.id) { listItem.classList.add('selected'); }
+                  listElement.appendChild(listItem);
+              });
+        }
+        function selectWorkOrder(workOrderId) { /* ... Keep existing ... */
+             selectedWorkOrder = workOrdersData.find(wo => wo.id === workOrderId);
+             if (!selectedWorkOrder) return;
+             const mainContent = document.getElementById('work-order-main-content');
+             if (!mainContent) return;
+             // Update Header
+             mainContent.querySelector('#workorder-detail-header').textContent = `Work Order ${selectedWorkOrder.id} - ${selectedWorkOrder.status}`;
+             const attachmentIcon = mainContent.querySelector('#wo-attachment-icon');
+             if(attachmentIcon) attachmentIcon.classList.toggle('visible', selectedWorkOrder.hasAttachment);
+             // Populate WO Details Tab
+             const details = selectedWorkOrder.details || {};
+             const woDetailFields = { /* ... field mapping ... */
+                 'wo-desc': details.description || selectedWorkOrder.title, 'wo-priority': details.priority || selectedWorkOrder.priority, 'wo-plan-plant': details.planningPlant, 'wo-activity-type': details.activityType,
+                 'wo-work-center': details.workCenter, 'wo-equipment': details.equipment, 'wo-type': details.type || selectedWorkOrder.type, 'wo-planner-group': details.plannerGroup, 'wo-funcloc': details.funcLoc,
+                 'wo-start-date': details.startDate, 'wo-finish-date': selectedWorkOrder.status === 'Completed' ? (details.finishDate || new Date().toLocaleDateString()) : ''
+             };
+             for (const id in woDetailFields) { const el = mainContent.querySelector(`#${id}`); if (el) el.textContent = woDetailFields[id] || ''; }
+             // Populate Address Tab
+             const address = selectedWorkOrder.address || {};
+             const addressFields = { 'wo-addr-house': address.house, 'wo-addr-street': address.street, 'wo-addr-city': address.city }
+             for (const id in addressFields) { const el = mainContent.querySelector(`#${id}`); if (el) el.textContent = addressFields[id] || ''; }
+             // Populate Notes Tab
+             const notesContent = mainContent.querySelector('#wo-notes-content');
+             if(notesContent) notesContent.textContent = selectedWorkOrder.notes || 'No notes available.';
+             // Render Operations List for this WO
+             renderOperationsList(selectedWorkOrder.id);
+             // Clear selected operation details
+             clearOperationDetails();
+             // Update WO list selection highlight
+             renderWorkOrdersList();
+             // Ensure the DETAILS subtab is active unless the user explicitly selected another
+             const activeSubTab = mainContent.querySelector('.sub-tab-content.active');
+             if (!activeSubTab || activeSubTab.id === 'work-operations') { // If no tab or ops tab was active, default to details
+                  const detailTabLink = mainContent.querySelector('.sub-tab-bar .tab[onclick*="work-detail"]');
+                  if (detailTabLink) { openSubTab({currentTarget: detailTabLink}, 'work-detail', 'work-order-main-content'); }
+             }
+        }
+
+        // --- Operation Logic ---
+        function renderOperationsList(workOrderId) { /* ... Keep existing ... */
+            const wo = workOrdersData.find(w => w.id === workOrderId);
+             const opsContainer = document.getElementById('work-operations');
+             if (!opsContainer) return;
+             const listElement = opsContainer.querySelector('#operations-list');
+             const totalElement = opsContainer.querySelector('#operations-total');
+              if (!listElement || !totalElement) return;
+             listElement.innerHTML = '';
+             if (!wo || !wo.operations || wo.operations.length === 0) {
+                 totalElement.textContent = 0; listElement.innerHTML = '<li>No operations found.</li>'; clearOperationDetails(); return;
+             }
+             totalElement.textContent = wo.operations.length;
+             wo.operations.forEach(op => { /* ... rendering code ... */
+                   const listItem = document.createElement('li'); listItem.classList.add('operation-item'); listItem.dataset.id = op.id; listItem.onclick = () => selectOperation(op.id);
+                   let iconClass = 'icon-op-pending'; let iconContent = '⬇️';
+                   switch(op.status) { case 'Started': iconClass = 'icon-op-play'; iconContent = '▶'; break; case 'Hold': iconClass = 'icon-op-pause'; iconContent = '❚❚'; break; case 'Completed': iconClass = 'icon-op-check'; iconContent = '✅'; break; }
+                   listItem.innerHTML = `
+                       <div class="item-icon"><i class="${iconClass}">${iconContent}</i></div>
+                       <div class="item-content">
+                           <div class="item-op-info-line"><span class="item-op-id">${op.id}</span> <span class="item-op-desc">${op.description}</span></div>
+                           <div class="item-op-wc">${op.workCenter}</div>
+                           <div class="item-op-time">Start: ${op.startTime || '-'} | Finish: ${op.finishTime || '-'}</div>
+                       </div>`;
+                   if (selectedOperation && selectedOperation.id === op.id) { listItem.classList.add('selected'); }
+                   listElement.appendChild(listItem);
+             });
+             // Select first operation if none are selected, or re-select current one
+              if (!selectedOperation && wo.operations.length > 0) { selectOperation(wo.operations[0].id); }
+              else if (selectedOperation) { selectOperation(selectedOperation.id); }
+              else { clearOperationDetails(); }
+         }
+        function selectOperation(operationId) { /* ... Keep existing ... */
+             if (!selectedWorkOrder || !selectedWorkOrder.operations) return;
+             selectedOperation = selectedWorkOrder.operations.find(op => op.id === operationId);
+             const opPanel = document.getElementById('operations-right-panel');
+             if(!opPanel || !selectedOperation) { clearOperationDetails(); return; };
+             // Populate Operation Details
+             const opDetails = selectedOperation.details || {};
+             const opDetailFields = { /* ... field mapping ... */
+                'op-desc': opDetails.description || selectedOperation.description, 'op-wc-plant': opDetails.workCenterPlant, 'op-work-center': opDetails.workCenter || selectedOperation.workCenter, 'op-sort-key': opDetails.sortKey, 'op-control-key': opDetails.controlKey,
+                'op-duration-unit': opDetails.durationUnit, 'op-status': selectedOperation.status, 'op-equipment': opDetails.equipment, 'op-funcloc': opDetails.funcLoc, 'op-num-cap': opDetails.numCap, 'op-notification': opDetails.notification,
+                'op-activity-type': opDetails.activityType, 'op-planned-dur': opDetails.plannedDur, 'op-notes-text': opDetails.notes
+             };
+             opPanel.querySelector('#operation-detail-header').textContent = `Operation - ${selectedOperation.id}`;
+             for (const id in opDetailFields) { const el = opPanel.querySelector(`#${id}`); if (el) el.textContent = opDetailFields[id] || ''; }
+             // Set Button States
+             const startBtn = opPanel.querySelector('#btn-op-start'); const pauseBtn = opPanel.querySelector('#btn-op-pause'); const finishBtn = opPanel.querySelector('#btn-op-finish');
+             startBtn.disabled = true; pauseBtn.disabled = true; finishBtn.disabled = true;
+             if (selectedWorkOrder.status !== 'Completed') {
+                 switch(selectedOperation.status) { case 'Received': startBtn.disabled = false; break; case 'Started': pauseBtn.disabled = false; finishBtn.disabled = false; break; case 'Hold': startBtn.disabled = false; break; }
+             }
+             renderOperationsList(selectedWorkOrder.id);
+         }
+        function clearOperationDetails() { /* ... Keep existing ... */
+             selectedOperation = null;
+             const opPanel = document.getElementById('operations-right-panel'); if(!opPanel) return;
+             opPanel.querySelector('#operation-detail-header').textContent = 'Operation -';
+             const fields = ['op-desc', 'op-wc-plant', 'op-work-center', 'op-sort-key', 'op-control-key', 'op-duration-unit', 'op-status', 'op-equipment', 'op-funcloc', 'op-num-cap', 'op-notification', 'op-activity-type', 'op-planned-dur', 'op-notes-text'];
+             fields.forEach(id => { const el = opPanel.querySelector('#'+id); if(el) el.textContent = ''; });
+             const startBtn = opPanel.querySelector('#btn-op-start'); const pauseBtn = opPanel.querySelector('#btn-op-pause'); const finishBtn = opPanel.querySelector('#btn-op-finish');
+              if(startBtn) startBtn.disabled = true; if(pauseBtn) pauseBtn.disabled = true; if(finishBtn) finishBtn.disabled = true;
+              const opList = document.getElementById('operations-list'); if(opList) { opList.querySelectorAll('li.selected').forEach(li => li.classList.remove('selected')); }
+        }
+        function startOperation() { /* ... Keep existing ... */
+              if (selectedOperation && (selectedOperation.status === 'Received' || selectedOperation.status === 'Hold') && selectedWorkOrder.status !== 'Completed') {
+                 selectedOperation.status = 'Started'; selectedOperation.startTime = new Date().toLocaleString();
+                 selectOperation(selectedOperation.id); renderOperationsList(selectedWorkOrder.id);
+             }
+        }
+        function pauseOperation() { /* ... Keep existing ... */
+             if (selectedOperation && selectedOperation.status === 'Started' && selectedWorkOrder.status !== 'Completed') {
+                 selectedOperation.status = 'Hold';
+                 selectOperation(selectedOperation.id); renderOperationsList(selectedWorkOrder.id);
+             }
+        }
+        function finishOperation() { /* ... Keep existing ... */
+              if (selectedOperation && selectedOperation.status === 'Started' && selectedWorkOrder.status !== 'Completed') {
+                 if (selectedOperation.requiresKmConfirm) { /* ... show KM modal ... */
+                    document.getElementById('km-work-order').value = selectedWorkOrder.id; document.getElementById('km-operation').value = selectedOperation.id;
+                    document.getElementById('km-travelled').value = selectedOperation.kilometers || 0; showModal('km-confirm-modal');
+                 } else { /* ... show Attachment modal ... */
+                    document.getElementById('attachment-filename').textContent = `WO${selectedWorkOrder.id}OP${selectedOperation.id}T${Date.now()}`; resetUploadModal(); showModal('upload-attachment-modal');
+                 }
+             }
+        }
+        function completeOperationTasks() { /* ... Keep existing ... */
+             if (selectedOperation) {
+                 selectedOperation.status = 'Completed'; selectedOperation.finishTime = new Date().toLocaleString();
+                 selectOperation(selectedOperation.id); renderOperationsList(selectedWorkOrder.id);
+                 const allOpsComplete = selectedWorkOrder.operations.every(op => op.status === 'Completed');
+                 if (allOpsComplete) {
+                     selectedWorkOrder.status = 'Completed'; selectedWorkOrder.hasAttachment = selectedWorkOrder.operations.some(op => op.attachmentAdded);
+                     selectedWorkOrder.details.finishDate = new Date().toLocaleDateString();
+                     selectWorkOrder(selectedWorkOrder.id); alert(`Work Order ${selectedWorkOrder.id} Completed!`);
+                     const woMainContent = document.getElementById('work-order-main-content');
+                      const detailTabLink = woMainContent?.querySelector('.sub-tab-bar .tab[onclick*="work-detail"]');
+                      if(detailTabLink) { openSubTab({currentTarget: detailTabLink}, 'work-detail', 'work-order-main-content'); }
+                 }
+             }
+        }
+
+        // --- Modal Flow Logic ---
+         document.getElementById('attachment-camera-button').onclick = () => { showModal('image-source-modal'); };
+         document.getElementById('upload-finish-button').onclick = () => {
+             if (selectedOperation) selectedOperation.attachmentAdded = (document.getElementById('attachment-preview-image').style.display === 'block');
+             hideModal('upload-attachment-modal'); completeOperationTasks();
+         };
+         function resetUploadModal() { /* ... Keep existing ... */
+            const preview = document.getElementById('attachment-preview-image'); const button = document.getElementById('attachment-camera-button');
+             if(preview) { preview.src = '#'; preview.style.display = 'none'; } if(button) button.style.display = 'block';
+         }
+         document.getElementById('take-photo').onclick = () => { /* ... Keep existing ... */ hideModal('image-source-modal'); resetCameraModal(); showModal('camera-modal'); };
+         document.getElementById('choose-existing-photo').onclick = () => { /* ... Keep existing ... */ alert("Choose Existing Photo - Not implemented."); hideModal('image-source-modal'); };
+         function resetCameraModal() { /* ... Keep existing ... */
+            const preview = document.getElementById('photo-preview'); const captureBtn = document.getElementById('capture-button');
+            const acceptBtn = document.getElementById('accept-button'); const retakeBtn = document.getElementById('retake-button');
+            if(preview) preview.style.display = 'none'; if(captureBtn) captureBtn.style.display = 'inline-flex';
+            if(acceptBtn) acceptBtn.style.display = 'none'; if(retakeBtn) retakeBtn.style.display = 'none';
+         }
+         document.getElementById('capture-button').onclick = () => { /* ... Keep existing ... */
+            const preview = document.getElementById('photo-preview'); const captureBtn = document.getElementById('capture-button');
+            const acceptBtn = document.getElementById('accept-button'); const retakeBtn = document.getElementById('retake-button');
+            if(preview) { preview.src = 'placeholder-switchgear.jpg'; preview.style.display = 'block'; }
+            if(captureBtn) captureBtn.style.display = 'none'; if(acceptBtn) acceptBtn.style.display = 'inline-flex'; if(retakeBtn) retakeBtn.style.display = 'inline-flex';
+         };
+          document.getElementById('retake-button').onclick = () => { resetCameraModal(); };
+          document.getElementById('accept-button').onclick = () => { /* ... Keep existing ... */
+             hideModal('camera-modal'); const previewAttach = document.getElementById('attachment-preview-image'); const previewCamera = document.getElementById('photo-preview');
+             const cameraButton = document.getElementById('attachment-camera-button'); if(previewAttach && previewCamera) previewAttach.src = previewCamera.src;
+             if(previewAttach) previewAttach.style.display = 'block'; if(cameraButton) cameraButton.style.display = 'none'; showModal('add-photo-modal');
+          };
+          document.getElementById('add-photo-yes').onclick = () => { hideModal('add-photo-modal'); showModal('image-source-modal'); };
+         document.getElementById('add-photo-no').onclick = () => { hideModal('add-photo-modal'); };
+         document.getElementById('km-finish-button').onclick = () => { /* ... Keep existing ... */
+              const kmInput = document.getElementById('km-travelled'); if (selectedOperation && kmInput) { selectedOperation.kilometers = parseInt(kmInput.value) || 0; }
+              hideModal('km-confirm-modal'); completeOperationTasks();
+          };
+         function appendNumber(num) { /* ... Keep existing ... */ const input = document.getElementById('km-travelled'); if (!input) return; if (input.value === '0' && num !== '0') { input.value = num; } else { input.value += num; } }
+         function deleteNumber() { /* ... Keep existing ... */ const input = document.getElementById('km-travelled'); if (!input) return; input.value = input.value.slice(0, -1); if (input.value === '') { input.value = '0'; } }
+
+        // --- Initial Load ---
+        window.onload = function() {
+             const defaultMainTabLink = document.querySelector(".tab-banner .tab.active");
+             if (defaultMainTabLink) {
+                 const defaultMainTabName = defaultMainTabLink.getAttribute('onclick').match(/'([^']+)'/)[1];
+                 openMainTab({ currentTarget: defaultMainTabLink }, defaultMainTabName);
+             } else { // Fallback if no tab is active
+                  const woTabLink = document.querySelector(".tab-banner .tab[onclick*='work']");
+                   if(woTabLink) openMainTab({ currentTarget: woTabLink }, 'work');
+                   else { // Absolute fallback
+                       const firstTab = document.querySelector(".tab-banner .tab");
+                       if(firstTab) {
+                           const firstName = firstTab.getAttribute('onclick').match(/'([^']+)'/)[1];
+                           openMainTab({ currentTarget: firstTab }, firstName);
+                       }
+                   }
+             }
+        };
+
+    </script>
+</body>
+</html>
